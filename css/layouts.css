@@ -188,3 +188,150 @@
     font-size: 1.05rem;
   }
 }
+
+.page-intro,
+.table-section,
+.form-section {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 24px;
+  margin: 24px 0;
+  box-shadow: 0 3px 10px var(--card-shadow);
+}
+
+.page-intro h1,
+.table-section h2,
+.form-section h2 {
+  margin-top: 0;
+  color: var(--navy);
+}
+
+.float-container {
+  margin: 24px 0;
+}
+
+.clearfix::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.float-col-left {
+  float: left;
+  width: 58%;
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 24px;
+  border-top: 5px solid var(--navy);
+  box-shadow: 0 3px 10px var(--card-shadow);
+}
+
+.float-col-right {
+  float: right;
+  width: 39%;
+  background-color: var(--panel);
+  border-radius: 8px;
+  padding: 24px;
+  border-top: 5px solid var(--crimson);
+  box-shadow: 0 3px 10px var(--card-shadow);
+}
+
+.float-col-left h2,
+.float-col-right h2 {
+  margin-top: 0;
+  color: var(--navy);
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+.data-table caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+
+.data-table th,
+.data-table td {
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  padding: 12px 14px;
+  text-align: left;
+}
+
+.data-table thead th {
+  background-color: var(--navy);
+  color: #ffffff;
+}
+
+.data-table tbody tr:nth-child(even) {
+  background-color: var(--panel);
+}
+
+.styled-form {
+  display: grid;
+  gap: 16px;
+  max-width: 680px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-weight: bold;
+  color: var(--ink);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 10px 12px;
+  border: 1.5px solid rgba(15, 23, 42, 0.25);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+  background-color: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(11, 36, 68, 0.22);
+}
+
+.form-group input:required:invalid:focus,
+.form-group select:required:invalid:focus,
+.form-group textarea:required:invalid:focus {
+  border-color: var(--crimson);
+  box-shadow: 0 0 0 3px rgba(122, 16, 38, 0.2);
+}
+
+.form-group input:required:valid:focus,
+.form-group select:required:valid:focus,
+.form-group textarea:required:valid:focus {
+  border-color: hsla(152, 62%, 30%, 1);
+  box-shadow: 0 0 0 3px hsla(152, 62%, 30%, 0.2);
+}
+
+@media (max-width: 768px) {
+  .float-col-left,
+  .float-col-right {
+    float: none;
+    width: 100%;
+    margin-bottom: 18px;
+  }
+}

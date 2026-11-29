@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Event organizers in Kamloops can partner with Socialize to structure sponsorship packages and connect with local businesses.">
+  <title>For Organizers | Socialize</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/layouts.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/forms.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-banner">
+      <p class="brand-title">SOCIALIZE <span>powered by Enactus TRU</span></p>
+    </div>
+    <nav class="main-nav" aria-label="Primary Navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="organizers.html">For organizers</a></li>
+        <li><a href="sponsors.html">For sponsors</a></li>
+        <li><a href="work.html">Our work</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-wrapper">
+    <section class="page-intro">
+      <h1>For Event Organizers</h1>
+      <p>Focus on running a great Kamloops event while Socialize handles sponsorship packaging and local business outreach.</p>
+    </section>
+
+    <section class="float-container clearfix" aria-label="Organizer service overview">
+      <article class="float-col-left">
+        <h2>What We Actually Do</h2>
+        <ul>
+          <li>Build structured, realistic sponsorship packages tailored to your audience.</li>
+          <li>Research and contact Kamloops businesses that align with your event.</li>
+          <li>Present clear sponsor matches so you approve every partnership.</li>
+          <li>Ensure you keep the ongoing sponsor relationship after the event.</li>
+        </ul>
+      </article>
+
+      <aside class="float-col-right">
+        <h2>What It Costs</h2>
+        <p><strong>No upfront fee.</strong> You pay nothing until we bring a confirmed sponsor on board.</p>
+        <p>Our success-based model is built for student, campus, and community organizers working with tight budgets.</p>
+      </aside>
+    </section>
+
+    <section class="table-section">
+      <h2>Organizer Service Breakdown</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <caption>Summary of Socialize sponsorship services and organizer responsibilities</caption>
+          <thead>
+            <tr>
+              <th scope="col">Stage</th>
+              <th scope="col">Socialize Handles</th>
+              <th scope="col">Organizer Handles</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Discovery &amp; Packaging</td>
+              <td>Drafting sponsor tiers, benefits, and outreach pitch</td>
+              <td>Confirming event date, venue, and expected attendance</td>
+            </tr>
+            <tr>
+              <td>2. Business Outreach</td>
+              <td>Contacting local Kamloops businesses and tracking follow-ups</td>
+              <td>Reviewing proposed sponsor fits</td>
+            </tr>
+            <tr>
+              <td>3. Agreement &amp; Delivery</td>
+              <td>Coordinating sponsor onboarding details</td>
+              <td>Delivering agreed on-site or digital sponsor recognition</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="form-section">
+      <h2>Tell Us About Your Event</h2>
+      <form id="organizer-form" class="styled-form" novalidate>
+        <div class="form-group">
+          <label for="event-name">Event Name *</label>
+          <input type="text" id="event-name" name="eventName" required placeholder="e.g., Kamloops Community Tech Expo">
+        </div>
+
+        <div class="form-group">
+          <label for="event-date">Event Date *</label>
+          <input type="date" id="event-date" name="eventDate" required>
+        </div>
+
+        <div class="form-group">
+          <label for="expected-attendance">Expected Attendance *</label>
+          <input type="number" id="expected-attendance" name="attendance" min="10" max="50000" required placeholder="e.g., 250">
+        </div>
+
+        <div class="form-group">
+          <label for="organizer-email">Contact Email *</label>
+          <input type="email" id="organizer-email" name="organizerEmail" required placeholder="you@organization.ca">
+        </div>
+
+        <div class="form-group">
+          <label for="past-efforts">What sponsorship outreach have you tried so far? *</label>
+          <textarea id="past-efforts" name="pastEfforts" rows="4" required placeholder="Share any previous sponsors, target industries, or current goals."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-crimson">Submit Event Details</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="contact.html#about-enactus">About Enactus TRU</a>
+      <a href="work.html#child-safety">Child safety policy</a>
+      <a href="contact.html#privacy">Privacy</a>
+      <a href="contact.html#faq">FAQ</a>
+    </div>
+    <p class="contact-line">
+      socialize.ca@gmail.com &middot; (250) 682-1259 &middot; 805 TRU Way, Kamloops BC
+    </p>
+    <p class="last-updated-line">
+      Last updated: <span id="last-updated"></span>
+    </p>
+    <p class="copyright-line">
+      &copy; 2026 Socialize &middot; Enactus TRU
+    </p>
+  </footer>
+</body>
+</html>
