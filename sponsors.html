@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kamloops businesses can sponsor local community and campus events matched to their target audience through Socialize.">
+  <title>For Sponsors | Socialize</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/layouts.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/forms.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-banner">
+      <p class="brand-title">SOCIALIZE <span>powered by Enactus TRU</span></p>
+    </div>
+    <nav class="main-nav" aria-label="Primary Navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="organizers.html">For organizers</a></li>
+        <li><a href="sponsors.html">For sponsors</a></li>
+        <li><a href="work.html">Our work</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-wrapper">
+    <section class="page-intro">
+      <h1>For Local Sponsors</h1>
+      <p>Connect your Kamloops business directly with vetted local events, real audiences, and clear sponsorship packages.</p>
+    </section>
+
+    <section class="split-grid-section" aria-label="Sponsor benefits">
+      <article class="path-card organizer-card">
+        <h2>Why Sponsor Through Socialize</h2>
+        <ul>
+          <li><strong>Curated local fit:</strong> We only bring you Kamloops events that match your customers.</li>
+          <li><strong>Clear audience details:</strong> Know the venue, date, and expected turnout before you commit.</li>
+          <li><strong>Direct organizer connection:</strong> Build genuine community visibility across Kamloops.</li>
+        </ul>
+      </article>
+
+      <article class="path-card sponsor-card">
+        <h2>How Matching Works</h2>
+        <ul>
+          <li>Share your business industry, budget range, and preferred audience.</li>
+          <li>Review upcoming Kamloops opportunities as they open.</li>
+          <li>Select the tier and activation style that suits your goals.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="table-section">
+      <h2>Typical Event Sponsorship Tiers</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <caption>Overview of common sponsorship levels coordinated through Socialize</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tier Level</th>
+              <th scope="col">Typical Budget Range</th>
+              <th scope="col">Common Recognition &amp; Benefits</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Community Supporter</td>
+              <td>$250 &ndash; $500</td>
+              <td>Logo on event signage, program listing, and social media mention</td>
+            </tr>
+            <tr>
+              <td>Featured Partner</td>
+              <td>$500 &ndash; $1,500</td>
+              <td>Booth or table space at venue, promotional material distribution, and digital placement</td>
+            </tr>
+            <tr>
+              <td>Presenting Sponsor</td>
+              <td>$1,500+</td>
+              <td>Title recognition, primary banner placement, and speaking or prize presentation opportunity</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="form-section">
+      <h2>Tell Us What You Want to Sponsor</h2>
+      <form id="sponsor-form" class="styled-form" novalidate>
+        <div class="form-group">
+          <label for="business-name">Business Name *</label>
+          <input type="text" id="business-name" name="businessName" required placeholder="e.g., Thompson Valley Coffee Co.">
+        </div>
+
+        <div class="form-group">
+          <label for="sponsor-contact-name">Contact Person *</label>
+          <input type="text" id="sponsor-contact-name" name="contactName" required placeholder="Full name">
+        </div>
+
+        <div class="form-group">
+          <label for="sponsor-email">Business Email *</label>
+          <input type="email" id="sponsor-email" name="sponsorEmail" required placeholder="name@business.ca">
+        </div>
+
+        <div class="form-group">
+          <label for="budget-range">Preferred Sponsorship Budget *</label>
+          <select id="budget-range" name="budgetRange" required>
+            <option value="">-- Select a budget range --</option>
+            <option value="250-500">$250 &ndash; $500 (Community Supporter)</option>
+            <option value="500-1500">$500 &ndash; $1,500 (Featured Partner)</option>
+            <option value="1500-plus">$1,500+ (Presenting Sponsor)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="sponsor-goals">Target Audience &amp; Sponsorship Goals *</label>
+          <textarea id="sponsor-goals" name="sponsorGoals" rows="4" required placeholder="Tell us what kinds of Kamloops events or audiences you want to reach."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-coral">Submit Sponsor Preferences</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="contact.html#about-enactus">About Enactus TRU</a>
+      <a href="work.html#child-safety">Child safety policy</a>
+      <a href="contact.html#privacy">Privacy</a>
+      <a href="contact.html#faq">FAQ</a>
+    </div>
+    <p class="contact-line">
+      socialize.ca@gmail.com &middot; (250) 682-1259 &middot; 805 TRU Way, Kamloops BC
+    </p>
+    <p class="last-updated-line">
+      Last updated: <span id="last-updated"></span>
+    </p>
+    <p class="copyright-line">
+      &copy; 2026 Socialize &middot; Enactus TRU
+    </p>
+  </footer>
+</body>
+</html>
