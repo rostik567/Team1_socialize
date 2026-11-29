@@ -1,64 +1,79 @@
 /* ==========================================================================
-   Socialize - Client-Side Form Validation (js/forms.js)
-   Validates required fields on organizer, sponsor, and contact forms and
-   displays accessible live-region feedback (no backend submission).
+   Socialize - Client-Side Form Validation & Feedback (js/forms.js)
+   Validates organizer, sponsor, and contact forms using HTML5 constraint checks,
+   email/number rules, inline live-region messages, and JavaScript alerts.
    ========================================================================== */
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", () => {
   const forms = document.querySelectorAll("form.styled-form");
 
-  forms.forEach(function (form) {
-    // Create or reuse a live-region status container for screen readers & users
-    let feedbackEl = form.querySelector(".form-feedback");
-    if (!feedbackEl) {
-      feedbackEl = document.createElement("div");
-      feedbackEl.className = "form-feedback";
-      feedbackEl.setAttribute("role", "status");
-      feedbackEl.setAttribute("aria-live", "polite");
-      form.appendChild(feedbackEl);
-    }
+  forms.forEach((form) => {
+    const feedbackEl = document.createElement("p");
+    feedbackEl.className = "form-feedback";
+    feedbackEl.setAttribute("aria-live", "polite");
+    form.appendChild(feedbackEl);
 
-    form.addEventListener("submit", function (event) {
-      // Prevent native page reload since this project runs client-side only
+    form.addEventListener("submit", (event) => {
       event.preventDefault();
 
-      const requiredFields = form.querySelectorAll("[required]");
-      let allValid = true;
+      const fields = form.querySelectorAll("input, select, textarea");
+      const errors = [];
+      let firstInvalidField = null;
 
-      // Check each required input, select, or textarea for valid values
-      requiredFields.forEach(function (field) {
+      fields.forEach((field) => {
+        const label = form.querySelector(`label[for="${field.id}"]`);
+        const fieldName = label
+          ? label.textContent.replace("*", "").trim()
+          : field.name || "Field";
         const value = field.value.trim();
-        const isNumber = field.type === "number";
-        const numVal = Number(value);
 
-        let fieldOk = Boolean(value);
-        if (field.type === "email" && fieldOk) {
-          fieldOk = field.checkValidity();
-        }
-        if (isNumber && fieldOk) {
-          const min = field.min !== "" ? Number(field.min) : -Infinity;
-          const max = field.max !== "" ? Number(field.max) : Infinity;
-          fieldOk = !isNaN(numVal) && numVal >= min && numVal <= max;
-        }
+        field.removeAttribute("aria-invalid");
 
-        // Toggle aria-invalid so CSS / assistive tech reflects field validity
-        if (!fieldOk) {
-          allValid = false;
+        if (field.hasAttribute("required") && !value) {
+          errors.push(`${fieldName} is required.`);
           field.setAttribute("aria-invalid", "true");
-        } else {
-          field.removeAttribute("aria-invalid");
+          if (!firstInvalidField) firstInvalidField = field;
+          return;
+        }
+
+        if (field.type === "email" && value) {
+          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailPattern.test(value)) {
+            errors.push(`Please enter a valid email address for ${fieldName}.`);
+            field.setAttribute("aria-invalid", "true");
+            if (!firstInvalidField) firstInvalidField = field;
+            return;
+          }
+        }
+
+        if (field.type === "number" && value) {
+          const num = Number(value);
+          const min = field.min ? Number(field.min) : -Infinity;
+          const max = field.max ? Number(field.max) : Infinity;
+          if (Number.isNaN(num) || num < min || num > max) {
+            errors.push(`${fieldName} must be between ${min} and ${max}.`);
+            field.setAttribute("aria-invalid", "true");
+            if (!firstInvalidField) firstInvalidField = field;
+          }
         }
       });
 
-      if (!allValid) {
-        feedbackEl.textContent = "Please complete all required fields with valid information before submitting.";
-        feedbackEl.style.color = "var(--crimson)";
+      if (errors.length > 0) {
+        const message = errors.join("\n");
+        feedbackEl.textContent = errors.join(" ");
+        feedbackEl.style.color = "#7A1026";
+        alert(`Please fix the following before submitting:\n\n${message}`);
+        if (firstInvalidField) {
+          firstInvalidField.focus();
+        }
         return;
       }
 
-      // Show confirmation message and clear the form fields
-      feedbackEl.textContent = "Thank you — your details are ready for Socialize review (client-side preview only; no backend connected).";
-      feedbackEl.style.color = "hsla(152, 62%, 28%, 1)";
+      const successMessage =
+        "Thank you! Your submission has been validated and prepared for the Socialize (Enactus TRU) team.";
+      feedbackEl.textContent = successMessage;
+      feedbackEl.style.color = "#0B2444";
+      alert(successMessage);
       form.reset();
     });
   });

@@ -1,9 +1,9 @@
 /* ==========================================================================
    Socialize - Page Layouts, Components & Responsive Rules (css/layouts.css)
    Contains:
-   1. CSS Grid layouts (used on index.html, sponsors.html, work.html, contact.html)
-   2. CSS Float layout (used exclusively on organizers.html)
-   3. Data tables, HTML5 form focus validation, CSS animations, & mobile queries
+   1. CSS Grid layouts (index.html, sponsors.html, work.html, contact.html)
+   2. CSS Float layout (organizers.html — kept separate from Grid)
+   3. Data tables, HTML5 :focus validation, animations, & mobile breakpoints
    ========================================================================== */
 
 .page-wrapper {
@@ -26,12 +26,13 @@
 .countdown-display {
   display: inline-block;
   background-color: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  border: 1px solid hsla(0, 0%, 100%, 0.45);
   border-radius: 6px;
   padding: 10px 18px;
   font-size: 1.35rem;
   font-weight: bold;
   letter-spacing: 0.06em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
 }
 
 /* --- 1. CSS Grid Two-Column Split Cards --- */
@@ -73,7 +74,9 @@
   margin-bottom: 20px;
 }
 
-/* --- Buttons --- */
+/* --- Buttons & Link States --- */
+.btn:link,
+.btn:visited,
 .btn {
   display: inline-block;
   padding: 10px 18px;
@@ -85,13 +88,18 @@
   cursor: pointer;
   font-family: inherit;
   font-size: 1rem;
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn:hover,
 .btn:focus {
   transform: translateY(-2px);
   opacity: 0.94;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
+}
+
+.btn:active {
+  transform: translateY(0);
 }
 
 .btn-crimson {
@@ -125,6 +133,38 @@
   height: auto;
   border-radius: 6px;
   background-color: var(--navy);
+}
+
+.case-study-img {
+  width: 100%;
+  border-radius: 6px;
+  display: block;
+}
+
+.case-quote {
+  margin: 18px 0;
+  padding: 14px 18px;
+  background-color: var(--panel);
+  border-left: 4px solid var(--crimson);
+  border-radius: 6px;
+}
+
+.case-quote p {
+  margin: 0 0 6px;
+}
+
+/* Semi-transparent image classes (applied to two images on the site) */
+.banner-dimmed {
+  opacity: 0.88;
+  transition: opacity 0.25s ease;
+}
+
+.case-banner-link:hover .banner-dimmed {
+  opacity: 1;
+}
+
+.poster-dimmed {
+  opacity: 0.9;
 }
 
 .media-caption {
@@ -288,18 +328,16 @@
 
 /* --- HTML5 Forms & Inline :focus Validation States --- */
 .styled-form {
-  display: grid;
-  gap: 16px;
   max-width: 680px;
 }
 
 .form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  margin-bottom: 16px;
 }
 
 .form-group label {
+  display: block;
+  margin-bottom: 6px;
   font-weight: bold;
   color: var(--ink);
 }
@@ -307,6 +345,7 @@
 .form-group input,
 .form-group select,
 .form-group textarea {
+  width: 100%;
   padding: 10px 12px;
   border: 1.5px solid rgba(15, 23, 42, 0.25);
   border-radius: 6px;
@@ -341,7 +380,7 @@
 
 .form-feedback {
   font-weight: 600;
-  margin-top: 4px;
+  margin-top: 10px;
 }
 
 /* --- Responsive Mobile Breakpoint (< 768px) --- */

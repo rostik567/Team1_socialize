@@ -1,7 +1,7 @@
 /* ==========================================================================
    Socialize - Global Base Styles & Shared Shell (css/styles.css)
-   Defines brand color variables, typography, sticky/top header & nav bar,
-   homepage hero banner, and the shared site-wide footer.
+   Covers brand variables, RGBA/HSLA colors, combinators, link & structural
+   pseudo-classes, background styling, shadows, and shared header/footer.
    ========================================================================== */
 
 :root {
@@ -10,10 +10,10 @@
   --coral: #E05A2B;
   --ink: #0F172A;
   --panel: #F1F5F9;
-  --card-shadow: rgba(15, 23, 42, 0.12);
+  --card-shadow: rgba(15, 23, 42, 0.14);
+  --soft-highlight: hsla(214, 72%, 96%, 0.92);
 }
 
-/* Global reset and readable base typography */
 *,
 *::before,
 *::after {
@@ -25,17 +25,21 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   line-height: 1.6;
   color: var(--ink);
+  /* Subtle geometric background image + solid fallback so it always loads locally */
   background-color: #f8fafc;
+  background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='2' cy='2' r='1' fill='%230b2444' fill-opacity='0.06'/%3E%3C/svg%3E");
+  background-size: 24px 24px;
 }
 
-/* Top brand banner and 5-tab navigation bar */
+/* Top header & navigation using child combinator (>) */
 .site-header {
   background-color: var(--navy);
   color: #ffffff;
-  border-bottom: 3px solid var(--navy);
+  border-bottom: 3px solid var(--crimson);
+  box-shadow: 0 2px 8px rgba(11, 36, 68, 0.25);
 }
 
-.brand-banner {
+.site-header > .brand-banner {
   text-align: center;
   padding: 14px 16px;
 }
@@ -45,6 +49,7 @@ body {
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: 0.12em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 }
 
 .brand-title span {
@@ -57,7 +62,7 @@ body {
 
 .main-nav {
   background-color: #ffffff;
-  border-top: 1px solid rgba(15, 23, 42, 0.12);
+  border-top: 1px solid hsla(215, 28%, 17%, 0.12);
 }
 
 .main-nav ul {
@@ -69,7 +74,9 @@ body {
   flex-wrap: wrap;
 }
 
-.main-nav a {
+/* Required hyperlink states: :link, :visited, :hover, :active, :focus */
+.main-nav a:link,
+.main-nav a:visited {
   display: block;
   padding: 12px 18px;
   color: var(--ink);
@@ -77,39 +84,61 @@ body {
   font-weight: 600;
   font-size: 0.95rem;
   border-bottom: 3px solid transparent;
-  transition: color 0.2s ease, border-color 0.2s ease;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .main-nav a:hover,
-.main-nav a:focus,
-.main-nav a.active-nav {
+.main-nav a:focus {
   color: var(--navy);
+  background-color: var(--soft-highlight);
+  border-bottom-color: var(--crimson);
+  outline: none;
+}
+
+.main-nav a:active,
+.main-nav a.active-nav {
+  color: var(--crimson);
   border-bottom-color: var(--crimson);
 }
 
-/* Homepage hero banner */
+/* Homepage hero section with background image, border, radius, and text shadow */
 .hero-section {
   background-color: var(--navy);
+  background-image: linear-gradient(135deg, rgba(11, 36, 68, 0.94), rgba(122, 16, 38, 0.78));
+  background-size: cover;
   color: #ffffff;
   text-align: center;
   padding: 48px 24px;
-  margin-top: 24px;
-  border-radius: 8px;
+  margin: 24px 0;
+  border: 2px solid hsla(0, 0%, 100%, 0.18);
+  border-radius: 10px;
+  box-shadow: 0 6px 18px var(--card-shadow);
 }
 
 .hero-section h1 {
   margin: 0 0 14px;
   font-size: 2rem;
   line-height: 1.25;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
 }
 
-.hero-subtext {
+/* Adjacent sibling combinator (+) to style paragraph right after hero h1 */
+.hero-section h1 + .hero-subtext {
   margin: 0;
   font-size: 1.05rem;
-  opacity: 0.92;
+  color: hsla(0, 0%, 100%, 0.92);
 }
 
-/* Shared site-wide footer across all 5 HTML pages */
+/* Structural pseudo-classes (:first-of-type and :last-of-type) on paragraphs */
+main p:first-of-type {
+  margin-top: 0;
+}
+
+main p:last-of-type {
+  margin-bottom: 0;
+}
+
+/* Shared site-wide footer */
 .site-footer {
   background-color: var(--panel);
   border-top: 2px solid rgba(15, 23, 42, 0.14);
@@ -117,6 +146,7 @@ body {
   padding: 28px 16px;
   margin-top: 40px;
   font-size: 0.92rem;
+  box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.05);
 }
 
 .footer-links {
@@ -127,9 +157,19 @@ body {
   margin-bottom: 12px;
 }
 
-.footer-links a {
+.footer-links a:link,
+.footer-links a:visited {
   color: var(--navy);
   font-weight: 600;
+}
+
+.footer-links a:hover,
+.footer-links a:focus {
+  color: var(--crimson);
+}
+
+.footer-links a:active {
+  color: var(--coral);
 }
 
 .contact-line,
