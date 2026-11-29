@@ -3,16 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Contact Socialize powered by Enactus TRU in Kamloops, BC, and view our FAQ, privacy policy, and program background.">
-  <title>Contact &amp; FAQ | Socialize</title>
+  <meta name="description" content="Contact Socialize, powered by Enactus TRU in Kamloops, BC. Also find the FAQ, privacy notice and details about Enactus TRU.">
+  <meta name="author" content="Team 1 - COMP 2680">
+  <title>Contact | Socialize</title>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/layouts.css">
   <script src="js/main.js" defer></script>
-  <!-- Client-side validation and live-region feedback handled in js/forms.js -->
+  <!-- forms.js validates the contact form -->
   <script src="js/forms.js" defer></script>
 </head>
 <body>
-  <!-- Shared site header and 5-page navigation bar -->
+
+  <!-- ===== Header and navigation ===== -->
   <header class="site-header">
     <div class="brand-banner">
       <p class="brand-title">SOCIALIZE <span>powered by Enactus TRU</span></p>
@@ -23,56 +25,59 @@
         <li><a href="organizers.html">For organizers</a></li>
         <li><a href="sponsors.html">For sponsors</a></li>
         <li><a href="work.html">Our work</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href="contact.html" class="active-nav" aria-current="page">Contact</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="main-content" class="page-wrapper">
+
     <section class="page-intro">
       <h1>Contact Socialize</h1>
-      <p>Have a question about sponsorship matchmaking in Kamloops? Reach out to our Enactus TRU team directly or send a message below.</p>
+      <p>Have a question about sponsorship in Kamloops? Reach the team directly or send a message below.</p>
     </section>
 
-    <!-- Direct contact info + #about-enactus footer anchor target -->
-    <section class="split-grid-section" aria-label="Contact information and Enactus TRU overview">
+    <!-- ===== CSS GRID: contact details + About Enactus TRU (#about-enactus is a footer link target) ===== -->
+    <section class="split-grid-section" aria-label="Contact details and about Enactus TRU">
       <article class="path-card organizer-card">
-        <h2>Direct Contact Details</h2>
+        <h2>Contact details</h2>
         <ul>
           <li><strong>Email:</strong> socialize.ca@gmail.com</li>
           <li><strong>Phone:</strong> (250) 682-1259</li>
           <li><strong>Location:</strong> 805 TRU Way, Kamloops, BC</li>
-          <li><strong>Response Time:</strong> Within 2 business days</li>
         </ul>
       </article>
 
       <article id="about-enactus" class="path-card sponsor-card">
         <h2>About Enactus TRU</h2>
-        <p>Socialize is a student-led social enterprise operating through Enactus Thompson Rivers University. We help local Kamloops events secure sustainable sponsorship funding while giving Kamloops businesses measurable community visibility.</p>
+        <p>Socialize is a sponsorship sales project run through Enactus TRU in Kamloops. It connects event organizers who need sponsors with local businesses that want to be seen by a local audience.</p>
       </article>
     </section>
 
-    <!-- General inquiry form (validated via HTML5 attributes + js/forms.js) -->
+    <!-- ===== Contact form ===== -->
     <section class="form-section">
-      <h2>Send Us a Message</h2>
+      <h2>Send us a message</h2>
       <form id="contact-form" class="styled-form" novalidate>
         <div class="form-group">
-          <label for="contact-name">Your Name *</label>
+          <label for="contact-name">Your name *</label>
           <input type="text" id="contact-name" name="contactName" required placeholder="Full name">
         </div>
 
         <div class="form-group">
-          <label for="contact-email">Email Address *</label>
-          <input type="email" id="contact-email" name="contactEmail" required placeholder="you@example.ca">
+          <label for="contact-email">Email address *</label>
+          <input type="email" id="contact-email" name="contactEmail" required
+                 pattern="[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}"
+                 title="Enter an email like you@example.ca"
+                 placeholder="you@example.ca">
         </div>
 
         <div class="form-group">
-          <label for="contact-role">I am reaching out as a *</label>
+          <label for="contact-role">I am reaching out as *</label>
           <select id="contact-role" name="contactRole" required>
             <option value="">-- Select an option --</option>
-            <option value="organizer">Event Organizer</option>
-            <option value="sponsor">Local Business / Sponsor</option>
-            <option value="community">Community Partner / General Inquiry</option>
+            <option value="organizer">An event organizer</option>
+            <option value="sponsor">A local business</option>
+            <option value="other">Something else</option>
           </select>
         </div>
 
@@ -81,31 +86,36 @@
           <textarea id="contact-message" name="contactMessage" rows="4" required placeholder="Tell us how we can help."></textarea>
         </div>
 
-        <button type="submit" class="btn btn-crimson">Send Message</button>
+        <button type="submit" class="btn btn-crimson">Send message</button>
       </form>
     </section>
 
-    <!-- #faq footer anchor target -->
+    <!-- ===== FAQ (#faq is a footer link target) ===== -->
     <section id="faq" class="page-intro" aria-labelledby="faq-heading">
-      <h2 id="faq-heading">Frequently Asked Questions</h2>
-      <h3>Do event organizers pay anything up front?</h3>
-      <p>No. Organizers pay nothing until Socialize brings in a confirmed sponsor agreement.</p>
+      <h2 id="faq-heading">Frequently asked questions</h2>
 
-      <h3>Who owns the sponsor relationship after the event?</h3>
-      <p>The event organizer retains the direct relationship with every sponsor introduced through Socialize.</p>
+      <h3>How does the fee work?</h3>
+      <!-- TODO (team): confirm this wording matches how Socialize actually charges -->
+      <p>Socialize earns a commission on the sponsorship it brings in. If it brings in nothing, you pay nothing. The fee is capped, so a big win never costs an organizer a disproportionate amount.</p>
 
-      <h3>Can Kamloops businesses choose which events they sponsor?</h3>
-      <p>Yes. Sponsors review matched local events, audience details, and tier options before committing.</p>
+      <h3>Who keeps the sponsor relationship?</h3>
+      <p>The event organizer keeps the relationship with every sponsor Socialize introduces.</p>
+
+      <h3>Can a business choose which events to sponsor?</h3>
+      <p>Yes. A business tells us who it wants to reach and what it can spend, and chooses the level that suits it.</p>
+
+      <h3>Do the forms on this site send my details to Socialize?</h3>
+      <p>Not yet. The forms are checked in your browser only, so please email or phone us to start a conversation.</p>
     </section>
 
-    <!-- #privacy footer anchor target -->
+    <!-- ===== Privacy (#privacy is a footer link target) ===== -->
     <section id="privacy" class="page-intro" aria-labelledby="privacy-heading">
-      <h2 id="privacy-heading">Privacy Policy</h2>
-      <p>Information submitted through Socialize forms is used solely to evaluate sponsorship fit and coordinate introductions between Kamloops event organizers and prospective sponsors. We never sell or distribute contact information to third parties.</p>
+      <h2 id="privacy-heading">Privacy</h2>
+      <p>This website does not store, save or send what you type into its forms. Nothing you enter leaves your browser. If you contact Socialize by email or phone, your details are used only to talk with you about sponsorship.</p>
     </section>
   </main>
 
-  <!-- Shared site footer -->
+  <!-- ===== Footer ===== -->
   <footer class="site-footer">
     <div class="footer-links">
       <a href="contact.html#about-enactus">About Enactus TRU</a>
@@ -125,3 +135,4 @@
   </footer>
 </body>
 </html>
+

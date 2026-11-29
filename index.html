@@ -4,22 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Socialize connects Kamloops event organizers with local businesses for event sponsorships through Enactus TRU.">
+  <meta name="author" content="Team 1 - COMP 2680">
   <title>Socialize | Sponsorship Matchmaking for Kamloops Events</title>
-  <!-- Shared base styles + page-specific Grid/Float/component rules -->
+  <!-- styles.css = shared look; layouts.css = Grid/Float layouts and components -->
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/layouts.css">
-  <!-- defer ensures DOM elements exist before countdown and footer date scripts run -->
+  <!-- main.js runs the footer date and the countdown. "defer" waits for the page to load -->
   <script src="js/main.js" defer></script>
 </head>
 <body>
-  <!-- Shared site header and 5-page navigation bar -->
+
+  <!-- ===== Header and navigation (same on every page) ===== -->
   <header class="site-header">
     <div class="brand-banner">
       <p class="brand-title">SOCIALIZE <span>powered by Enactus TRU</span></p>
     </div>
     <nav class="main-nav" aria-label="Primary Navigation">
       <ul>
-        <li><a href="index.html" class="active-nav">Home</a></li>
+        <!-- active-nav + aria-current mark the page you are on -->
+        <li><a href="index.html" class="active-nav" aria-current="page">Home</a></li>
         <li><a href="organizers.html">For organizers</a></li>
         <li><a href="sponsors.html">For sponsors</a></li>
         <li><a href="work.html">Our work</a></li>
@@ -29,20 +32,22 @@
   </header>
 
   <main id="main-content" class="page-wrapper">
-    <!-- Hero banner with live sponsorship intake countdown (#countdown-box in js/main.js) -->
+
+    <!-- ===== Hero: background photo + RGBA overlay (see .hero-section in styles.css) ===== -->
     <section class="hero-section">
       <h1>We connect Kamloops events with the businesses that want to sponsor them.</h1>
-      <p class="hero-subtext">Sponsorship matchmaking built for Kamloops community events and local businesses.</p>
+      <p class="hero-subtext">Sponsorship matchmaking for Kamloops community events and local businesses.</p>
       <div class="countdown-wrapper">
-        <p class="countdown-label">Next sponsorship intake deadline:</p>
-        <div id="countdown-box" class="countdown-display" aria-live="polite">Calculating deadline...</div>
+        <p class="countdown-label">Next sponsorship deadline:</p>
+        <!-- main.js writes the live countdown into this box -->
+        <div id="countdown-box" class="countdown-display" role="timer">Calculating deadline...</div>
       </div>
     </section>
 
-    <!-- Two-column CSS Grid split routing organizers and sponsors to dedicated pages -->
+    <!-- ===== The two-path split: CSS GRID, two columns that stack on phones ===== -->
     <section class="split-grid-section" aria-label="Choose your path">
       <article class="path-card organizer-card">
-        <h2>I'M RUNNING AN EVENT</h2>
+        <h2>I'm running an event</h2>
         <ul>
           <li>We find your sponsors.</li>
           <li>You keep the relationships.</li>
@@ -52,7 +57,7 @@
       </article>
 
       <article class="path-card sponsor-card">
-        <h2>I WANT TO SPONSOR</h2>
+        <h2>I want to sponsor</h2>
         <ul>
           <li>See which events fit you.</li>
           <li>Local audiences, named.</li>
@@ -62,51 +67,51 @@
       </article>
     </section>
 
-    <!-- How It Works: HTML5 video overview + animated 3-step process -->
+    <!-- ===== How it works: video + three animated steps (Grid) ===== -->
     <section class="how-it-works-section">
-      <h2>How It Works</h2>
+      <h2>How it works</h2>
       <div class="how-grid">
         <div class="video-panel">
-          <!-- poster-dimmed applies semi-transparent styling to the first image -->
-          <video class="poster-dimmed" controls preload="metadata" poster="images/kamcon-poster.jpg">
+          <!-- FILES NEEDED: media/socialize-intro.mp4 and images/kamcon-poster.jpg -->
+          <video controls preload="metadata" poster="images/kamcon-poster.jpg">
             <source src="media/socialize-intro.mp4" type="video/mp4">
-            Your browser does not support HTML5 video. Socialize builds sponsorship packages, contacts local businesses, and connects sponsors with Kamloops events.
+            Your browser does not support HTML5 video. Socialize builds sponsorship packages, contacts local businesses and connects sponsors with Kamloops events.
           </video>
-          <p class="media-caption">What Socialize does for Kamloops events (40 sec overview)</p>
+          <p class="media-caption">A short overview of what Socialize does for Kamloops events.</p>
         </div>
 
         <ol class="steps-list">
           <li class="step-item">
             <strong>1. You tell us about your event</strong>
-            <p>Share your event date, expected attendance, and audience details.</p>
+            <p>Share your event date, expected attendance and what you have already tried.</p>
           </li>
           <li class="step-item">
             <strong>2. We build the package and make the calls</strong>
-            <p>We structure clear sponsor tiers and reach out to matching Kamloops businesses.</p>
+            <p>We put together sponsor levels and contact Kamloops businesses that fit your audience.</p>
           </li>
           <li class="step-item">
             <strong>3. Sponsors sign, you get paid</strong>
-            <p>You approve every agreement and build lasting local partnerships.</p>
+            <p>You approve every agreement and keep the relationship afterwards.</p>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- Featured KamCon 2026 preview linking to full case study on work.html -->
+    <!-- ===== Clickable image that leads to the case study ===== -->
     <section class="featured-case-section">
-      <h2>One Event Delivered &mdash; KamCon 2026</h2>
+      <h2>One event delivered: KamCon 2026</h2>
       <a href="work.html" class="case-banner-link">
-        <!-- banner-dimmed applies semi-transparent styling to the second image -->
-        <img class="banner-dimmed" src="images/kamcon-banner.jpg" alt="KamCon 2026 tabletop gaming convention at TRU Campus Activity Centre">
+        <!-- FILE NEEDED: images/kamcon-banner.jpg (wide shot only, no individual children) -->
+        <img src="images/kamcon-banner.jpg" alt="KamCon 2026 tabletop gaming convention at the TRU Campus Activity Centre">
         <div class="case-banner-caption">
           <strong>KamCon 2026 &middot; TRU Campus Activity Centre &middot; September 25&ndash;27</strong>
-          <span>View confirmed results and organizer quote &rarr;</span>
+          <span>Read the KamCon 2026 case study &rarr;</span>
         </div>
       </a>
     </section>
   </main>
 
-  <!-- Shared site footer (#last-updated populated by js/main.js) -->
+  <!-- ===== Footer: extra links + last-updated date written by main.js ===== -->
   <footer class="site-footer">
     <div class="footer-links">
       <a href="contact.html#about-enactus">About Enactus TRU</a>

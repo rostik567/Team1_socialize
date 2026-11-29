@@ -3,16 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Event organizers in Kamloops can partner with Socialize to structure sponsorship packages and connect with local businesses.">
+  <meta name="description" content="Event organizers in Kamloops can work with Socialize to build sponsorship packages and reach local businesses.">
+  <meta name="author" content="Team 1 - COMP 2680">
   <title>For Organizers | Socialize</title>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/layouts.css">
   <script src="js/main.js" defer></script>
-  <!-- Client-side validation and status feedback handled in js/forms.js -->
+  <!-- forms.js validates the intake form below -->
   <script src="js/forms.js" defer></script>
 </head>
 <body>
-  <!-- Shared site header and 5-page navigation bar -->
+
+  <!-- ===== Header and navigation ===== -->
   <header class="site-header">
     <div class="brand-banner">
       <p class="brand-title">SOCIALIZE <span>powered by Enactus TRU</span></p>
@@ -20,7 +22,7 @@
     <nav class="main-nav" aria-label="Primary Navigation">
       <ul>
         <li><a href="index.html">Home</a></li>
-        <li><a href="organizers.html">For organizers</a></li>
+        <li><a href="organizers.html" class="active-nav" aria-current="page">For organizers</a></li>
         <li><a href="sponsors.html">For sponsors</a></li>
         <li><a href="work.html">Our work</a></li>
         <li><a href="contact.html">Contact</a></li>
@@ -29,99 +31,120 @@
   </header>
 
   <main id="main-content" class="page-wrapper">
+
     <section class="page-intro">
-      <h1>For Event Organizers</h1>
-      <p>Focus on running a great Kamloops event while Socialize handles sponsorship packaging and local business outreach.</p>
+      <h1>For event organizers</h1>
+      <p>Spend your time running a great Kamloops event. Socialize builds the sponsorship package and makes the calls.</p>
     </section>
 
-    <!-- CSS Float two-column layout (.clearfix prevents container collapse) -->
-    <section class="float-container clearfix" aria-label="Organizer service overview">
+    <!-- ===== FLOAT layout (this is the only page that uses float; no Grid here) =====
+         .float-col-left floats left, .float-col-right floats right (769px and wider).
+         .clearfix stops the container collapsing around the floats. -->
+    <section class="float-container clearfix" aria-label="What we do and what it costs">
       <article class="float-col-left">
-        <h2>What We Actually Do</h2>
+        <h2>What we actually do</h2>
         <ul>
-          <li>Build structured, realistic sponsorship packages tailored to your audience.</li>
-          <li>Research and contact Kamloops businesses that align with your event.</li>
-          <li>Present clear sponsor matches so you approve every partnership.</li>
-          <li>Ensure you keep the ongoing sponsor relationship after the event.</li>
+          <li>We build the sponsorship package with you.</li>
+          <li>We find and contact the businesses.</li>
+          <li>We handle the back and forth.</li>
+          <li>You approve every number before it goes out.</li>
+          <li>You keep the relationship after the event.</li>
         </ul>
       </article>
 
       <aside class="float-col-right">
-        <h2>What It Costs</h2>
-        <p><strong>No upfront fee.</strong> You pay nothing until we bring a confirmed sponsor on board.</p>
-        <p>Our success-based model is built for student, campus, and community organizers working with tight budgets.</p>
+        <h2>What it costs</h2>
+        <!-- TODO (team): confirm this fee wording with Socialize before submitting -->
+        <p>Commission on what we bring in. Nothing if we bring in nothing.</p>
+        <p>The fee is capped, so a big win never costs you a disproportionate amount.</p>
+        <a href="contact.html#faq" class="btn btn-crimson">See how the fee works</a>
       </aside>
     </section>
 
-    <!-- Service responsibility breakdown table -->
+    <!-- ===== Service table ===== -->
     <section class="table-section">
-      <h2>Organizer Service Breakdown</h2>
+      <h2>Who does what</h2>
       <div class="table-scroll">
         <table class="data-table">
-          <caption>Summary of Socialize sponsorship services and organizer responsibilities</caption>
+          <caption>Table 1. Who does what at each stage of a sponsorship</caption>
           <thead>
             <tr>
               <th scope="col">Stage</th>
-              <th scope="col">Socialize Handles</th>
-              <th scope="col">Organizer Handles</th>
+              <th scope="col">What Socialize does</th>
+              <th scope="col">What you do</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>1. Discovery &amp; Packaging</td>
-              <td>Drafting sponsor tiers, benefits, and outreach pitch</td>
-              <td>Confirming event date, venue, and expected attendance</td>
+              <td>1. Package</td>
+              <td>Builds the sponsorship package with you</td>
+              <td>Confirms your event date, venue and expected attendance</td>
             </tr>
             <tr>
-              <td>2. Business Outreach</td>
-              <td>Contacting local Kamloops businesses and tracking follow-ups</td>
-              <td>Reviewing proposed sponsor fits</td>
+              <td>2. Outreach</td>
+              <td>Finds and contacts local businesses</td>
+              <td>Reviews the businesses we suggest</td>
             </tr>
             <tr>
-              <td>3. Agreement &amp; Delivery</td>
-              <td>Coordinating sponsor onboarding details</td>
-              <td>Delivering agreed on-site or digital sponsor recognition</td>
+              <td>3. Back and forth</td>
+              <td>Handles questions and negotiation with sponsors</td>
+              <td>Answers any questions about your event</td>
+            </tr>
+            <tr>
+              <td>4. Approval</td>
+              <td>Sends you every number before it goes out</td>
+              <td>Approves each agreement</td>
+            </tr>
+            <tr>
+              <td>5. After the event</td>
+              <td>Steps back once the sponsor is confirmed</td>
+              <td>Keeps the relationship with the sponsor</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- Organizer intake form (validated via HTML5 attributes + js/forms.js) -->
+    <!-- ===== Organizer intake form (widgets: text, date, number, email, textarea) ===== -->
     <section class="form-section">
-      <h2>Tell Us About Your Event</h2>
+      <h2>Tell us about your event</h2>
+      <!-- novalidate = forms.js shows the messages instead of the browser -->
       <form id="organizer-form" class="styled-form" novalidate>
         <div class="form-group">
-          <label for="event-name">Event Name *</label>
+          <label for="event-name">Event name *</label>
           <input type="text" id="event-name" name="eventName" required placeholder="e.g., Kamloops Community Tech Expo">
         </div>
 
         <div class="form-group">
-          <label for="event-date">Event Date *</label>
-          <input type="date" id="event-date" name="eventDate" required>
+          <label for="event-date">Event date *</label>
+          <!-- data-no-past: forms.js blocks dates before today -->
+          <input type="date" id="event-date" name="eventDate" required data-no-past>
         </div>
 
         <div class="form-group">
-          <label for="expected-attendance">Expected Attendance *</label>
+          <label for="expected-attendance">Expected attendance *</label>
           <input type="number" id="expected-attendance" name="attendance" min="10" max="50000" required placeholder="e.g., 250">
         </div>
 
         <div class="form-group">
-          <label for="organizer-email">Contact Email *</label>
-          <input type="email" id="organizer-email" name="organizerEmail" required placeholder="you@organization.ca">
+          <label for="organizer-email">Contact email *</label>
+          <input type="email" id="organizer-email" name="organizerEmail" required
+                 pattern="[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}"
+                 title="Enter an email like you@organization.ca"
+                 placeholder="you@organization.ca">
         </div>
 
         <div class="form-group">
-          <label for="past-efforts">What sponsorship outreach have you tried so far? *</label>
-          <textarea id="past-efforts" name="pastEfforts" rows="4" required placeholder="Share any previous sponsors, target industries, or current goals."></textarea>
+          <label for="past-efforts">What have you already tried to find sponsors? *</label>
+          <textarea id="past-efforts" name="pastEfforts" rows="4" required placeholder="Past sponsors, businesses you contacted, or what you are aiming for."></textarea>
         </div>
 
-        <button type="submit" class="btn btn-crimson">Submit Event Details</button>
+        <button type="submit" class="btn btn-crimson">Send event details</button>
       </form>
     </section>
   </main>
 
-  <!-- Shared site footer -->
+  <!-- ===== Footer ===== -->
   <footer class="site-footer">
     <div class="footer-links">
       <a href="contact.html#about-enactus">About Enactus TRU</a>

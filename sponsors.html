@@ -3,16 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Kamloops businesses can sponsor local community and campus events matched to their target audience through Socialize.">
+  <meta name="description" content="Kamloops businesses can sponsor local events and reach the audience they want through Socialize.">
+  <meta name="author" content="Team 1 - COMP 2680">
   <title>For Sponsors | Socialize</title>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/layouts.css">
   <script src="js/main.js" defer></script>
-  <!-- Client-side validation and live-region feedback handled in js/forms.js -->
+  <!-- forms.js validates the sponsor form and runs the budget slider -->
   <script src="js/forms.js" defer></script>
 </head>
 <body>
-  <!-- Shared site header and 5-page navigation bar -->
+
+  <!-- ===== Header and navigation ===== -->
   <header class="site-header">
     <div class="brand-banner">
       <p class="brand-title">SOCIALIZE <span>powered by Enactus TRU</span></p>
@@ -21,7 +23,7 @@
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="organizers.html">For organizers</a></li>
-        <li><a href="sponsors.html">For sponsors</a></li>
+        <li><a href="sponsors.html" class="active-nav" aria-current="page">For sponsors</a></li>
         <li><a href="work.html">Our work</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
@@ -29,106 +31,121 @@
   </header>
 
   <main id="main-content" class="page-wrapper">
+
     <section class="page-intro">
-      <h1>For Local Sponsors</h1>
-      <p>Connect your Kamloops business directly with vetted local events, real audiences, and clear sponsorship packages.</p>
+      <h1>For local sponsors</h1>
+      <p>See what a sponsorship includes, who it reaches and roughly what it costs, then tell us who you want to reach.</p>
     </section>
 
-    <!-- Two-column CSS Grid cards highlighting sponsor benefits and matching flow -->
-    <section class="split-grid-section" aria-label="Sponsor benefits">
+    <!-- ===== CSS GRID: two cards side by side (stacked on phones) ===== -->
+    <section class="split-grid-section" aria-label="What you are buying and how matching works">
       <article class="path-card organizer-card">
-        <h2>Why Sponsor Through Socialize</h2>
-        <ul>
-          <li><strong>Curated local fit:</strong> We only bring you Kamloops events that match your customers.</li>
-          <li><strong>Clear audience details:</strong> Know the venue, date, and expected turnout before you commit.</li>
-          <li><strong>Direct organizer connection:</strong> Build genuine community visibility across Kamloops.</li>
-        </ul>
+        <h2>What you are buying</h2>
+        <p>Presence and attention in front of a local audience.</p>
+        <p><strong>We never promise you a sale. Nobody honest can.</strong></p>
       </article>
 
       <article class="path-card sponsor-card">
-        <h2>How Matching Works</h2>
+        <h2>How matching works</h2>
         <ul>
-          <li>Share your business industry, budget range, and preferred audience.</li>
-          <li>Review upcoming Kamloops opportunities as they open.</li>
-          <li>Select the tier and activation style that suits your goals.</li>
+          <li>You tell us your category, who you want to reach and what you can spend.</li>
+          <li>We look for Kamloops events that fit.</li>
+          <li>You choose the level that suits you.</li>
         </ul>
       </article>
     </section>
 
-    <!-- Sponsorship tiers comparison table -->
+    <!-- ===== Package structure table ===== -->
     <section class="table-section">
-      <h2>Typical Event Sponsorship Tiers</h2>
+      <h2>What each sponsorship level includes</h2>
       <div class="table-scroll">
         <table class="data-table">
-          <caption>Overview of common sponsorship levels coordinated through Socialize</caption>
+          <caption>Table 2. Package structure: what a sponsorship level typically includes</caption>
           <thead>
             <tr>
-              <th scope="col">Tier Level</th>
-              <th scope="col">Typical Budget Range</th>
-              <th scope="col">Common Recognition &amp; Benefits</th>
+              <th scope="col">Level</th>
+              <th scope="col">What is included</th>
+              <th scope="col">Audience</th>
+              <th scope="col">Typical range</th>
             </tr>
           </thead>
           <tbody>
+            <!-- TODO (team): confirm these three levels and price ranges with Socialize -->
             <tr>
               <td>Community Supporter</td>
+              <td>Logo on event signage, program listing and a social media mention</td>
+              <td>Attendees who see the signage and follow the event online</td>
               <td>$250 &ndash; $500</td>
-              <td>Logo on event signage, program listing, and social media mention</td>
             </tr>
             <tr>
               <td>Featured Partner</td>
+              <td>Booth or table space, promotional material handed out and digital placement</td>
+              <td>Attendees who visit your booth and take your materials</td>
               <td>$500 &ndash; $1,500</td>
-              <td>Booth or table space at venue, promotional material distribution, and digital placement</td>
             </tr>
             <tr>
               <td>Presenting Sponsor</td>
+              <td>Title recognition, main banner placement and a speaking or prize presentation spot</td>
+              <td>The whole audience, with the most visible placement</td>
               <td>$1,500+</td>
-              <td>Title recognition, primary banner placement, and speaking or prize presentation opportunity</td>
             </tr>
           </tbody>
         </table>
       </div>
+      <p class="table-note">Exact levels are set by each event, not by Socialize.</p>
     </section>
 
-    <!-- Sponsor preference form (validated via HTML5 attributes + js/forms.js) -->
+    <!-- ===== Sponsor form: select, checkbox group, range slider, email with pattern ===== -->
     <section class="form-section">
-      <h2>Tell Us What You Want to Sponsor</h2>
+      <h2>Tell us who you want to reach</h2>
       <form id="sponsor-form" class="styled-form" novalidate>
         <div class="form-group">
-          <label for="business-name">Business Name *</label>
+          <label for="business-name">Business name *</label>
           <input type="text" id="business-name" name="businessName" required placeholder="e.g., Thompson Valley Coffee Co.">
         </div>
 
         <div class="form-group">
-          <label for="sponsor-contact-name">Contact Person *</label>
-          <input type="text" id="sponsor-contact-name" name="contactName" required placeholder="Full name">
-        </div>
-
-        <div class="form-group">
-          <label for="sponsor-email">Business Email *</label>
-          <input type="email" id="sponsor-email" name="sponsorEmail" required placeholder="name@business.ca">
-        </div>
-
-        <div class="form-group">
-          <label for="budget-range">Preferred Sponsorship Budget *</label>
-          <select id="budget-range" name="budgetRange" required>
-            <option value="">-- Select a budget range --</option>
-            <option value="250-500">$250 &ndash; $500 (Community Supporter)</option>
-            <option value="500-1500">$500 &ndash; $1,500 (Featured Partner)</option>
-            <option value="1500-plus">$1,500+ (Presenting Sponsor)</option>
+          <label for="business-category">Business category *</label>
+          <select id="business-category" name="category" required>
+            <option value="">-- Select a category --</option>
+            <option value="food">Food &amp; beverage</option>
+            <option value="retail">Retail</option>
+            <option value="services">Professional services</option>
+            <option value="tech">Technology &amp; gaming</option>
+            <option value="other">Other</option>
           </select>
         </div>
 
+        <!-- Checkbox group: forms.js requires at least one box to be ticked -->
+        <fieldset class="form-group checkbox-group">
+          <legend>Who do you want to reach? * (choose at least one)</legend>
+          <label><input type="checkbox" name="audience" value="students"> Students</label>
+          <label><input type="checkbox" name="audience" value="families"> Families</label>
+          <label><input type="checkbox" name="audience" value="hobbyists"> Hobbyists and gamers</label>
+          <label><input type="checkbox" name="audience" value="general"> General public</label>
+        </fieldset>
+
+        <!-- Range slider: forms.js copies the value into the <output> as you drag -->
         <div class="form-group">
-          <label for="sponsor-goals">Target Audience &amp; Sponsorship Goals *</label>
-          <textarea id="sponsor-goals" name="sponsorGoals" rows="4" required placeholder="Tell us what kinds of Kamloops events or audiences you want to reach."></textarea>
+          <label for="budget-slider">Budget you could spend: <output id="budget-output">$500</output></label>
+          <input type="range" id="budget-slider" name="budget" min="250" max="5000" step="250" value="500" data-output="budget-output">
         </div>
 
-        <button type="submit" class="btn btn-coral">Submit Sponsor Preferences</button>
+        <div class="form-group">
+          <label for="sponsor-email">Business email *</label>
+          <!-- type="email" + pattern: the email must look like name@business.ca -->
+          <input type="email" id="sponsor-email" name="sponsorEmail" required
+                 pattern="[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}"
+                 title="Enter an email like name@business.ca"
+                 placeholder="name@business.ca">
+        </div>
+
+        <button type="submit" class="btn btn-coral">Send my interest</button>
       </form>
     </section>
   </main>
 
-  <!-- Shared site footer -->
+  <!-- ===== Footer ===== -->
   <footer class="site-footer">
     <div class="footer-links">
       <a href="contact.html#about-enactus">About Enactus TRU</a>
@@ -148,3 +165,4 @@
   </footer>
 </body>
 </html>
+

@@ -1,49 +1,67 @@
 /* ==========================================================================
-   Socialize - Core Site Scripts (js/main.js)
-   Handles shared footer metadata and the homepage sponsorship countdown timer.
+   Socialize - Shared Scripts (js/main.js)
+   Loaded on every page. Does two jobs:
+     1. Writes the "Last updated" date into the footer (JavaScript DOM)
+     2. Runs the sponsorship-deadline countdown on the home page
    ========================================================================== */
 
-document.addEventListener("DOMContentLoaded", function () {
-  // Populate "Last updated" in the footer using the document's modified date
-  const lastUpdatedEl = document.getElementById("last-updated");
-  if (lastUpdatedEl) {
-    const modifiedDate = document.lastModified ? new Date(document.lastModified) : new Date();
-    // Fallback to current date if document.lastModified is unavailable or invalid
-    const validDate = isNaN(modifiedDate.getTime()) ? new Date() : modifiedDate;
-    lastUpdatedEl.textContent = validDate.toLocaleDateString("en-CA", {
-      year: "numeric",
-      month: "long",
-      day: "numeric"
-    });
-  }
+/* TODO (team): confirm this is the real next sponsorship deadline.
+   Format: "YYYY-MM-DDTHH:MM:SS" in local time. */
+   const SPONSORSHIP_DEADLINE = "2026-12-15T23:59:59";
 
-  // Live countdown timer for the next sponsorship intake deadline (homepage only)
-  const countdownBox = document.getElementById("countdown-box");
-  if (countdownBox) {
-    const deadline = new Date("2026-12-15T23:59:59").getTime();
-
-    function updateCountdown() {
-      const now = new Date().getTime();
-      const diff = deadline - now;
-
-      // Stop counting and show a closed message once the deadline passes
-      if (diff <= 0) {
-        countdownBox.textContent = "Current sponsorship intake window closed";
-        return;
-      }
-
-      // Convert remaining milliseconds into days, hours, minutes, and seconds
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((diff / (1000 * 60)) % 60);
-      const seconds = Math.floor((diff / 1000) % 60);
-
-      // Pad hours, minutes, and seconds to two digits for a consistent display
-      countdownBox.textContent =
-        `${days}d : ${String(hours).padStart(2, "0")}h : ${String(minutes).padStart(2, "0")}m : ${String(seconds).padStart(2, "0")}s`;
-    }
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-  }
-});
+   document.addEventListener("DOMContentLoaded", function () {
+   
+     /* ---------- 1. Footer: last updated date ---------- */
+     // document.lastModified is the date this page file was last saved.
+     // If the browser cannot supply it, we fall back to today's date.
+     const lastUpdatedEl = document.getElementById("last-updated");
+   
+     if (lastUpdatedEl) {
+       let updated = new Date(document.lastModified);
+   
+       if (isNaN(updated.getTime())) {
+         updated = new Date();
+       }
+   
+       lastUpdatedEl.textContent = updated.toLocaleDateString("en-CA", {
+         year: "numeric",
+         month: "long",
+         day: "numeric"
+       });
+     }
+   
+     /* ---------- 2. Home page: countdown to the sponsorship deadline ---------- */
+     // Only the home page has #countdown-box, so other pages skip this part.
+     const countdownBox = document.getElementById("countdown-box");
+   
+     if (countdownBox) {
+       const deadline = new Date(SPONSORSHIP_DEADLINE).getTime();
+       let timerId = null;
+   
+       function updateCountdown() {
+         const remaining = deadline - new Date().getTime();   // milliseconds left
+   
+         // Deadline passed: show a message and stop the timer
+         if (remaining <= 0) {
+           countdownBox.textContent = "This sponsorship window has closed";
+           clearInterval(timerId);
+           return;
+         }
+   
+         const days = Math.floor(remaining / (1000 * 60 * 60 * 24));
+         const hours = Math.floor((remaining / (1000 * 60 * 60)) % 24);
+         const minutes = Math.floor((remaining / (1000 * 60)) % 60);
+         const seconds = Math.floor((remaining / 1000) % 60);
+   
+         // padStart adds a leading zero so 5 becomes "05"
+         countdownBox.textContent =
+           days + "d : " +
+           String(hours).padStart(2, "0") + "h : " +
+           String(minutes).padStart(2, "0") + "m : " +
+           String(seconds).padStart(2, "0") + "s";
+       }
+   
+       updateCountdown();                                  // show the time immediately
+       timerId = setInterval(updateCountdown, 1000);       // then refresh every second
+     }
+   });

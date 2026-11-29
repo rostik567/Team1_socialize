@@ -3,14 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore Socialize's confirmed Kamloops sponsorship case study for KamCon 2026 at Thompson Rivers University.">
+  <meta name="description" content="Socialize's KamCon 2026 case study: the one event delivered so far at the TRU Campus Activity Centre in Kamloops.">
+  <meta name="author" content="Team 1 - COMP 2680">
   <title>Our Work | Socialize</title>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/layouts.css">
   <script src="js/main.js" defer></script>
 </head>
 <body>
-  <!-- Shared site header and 5-page navigation bar -->
+
+  <!-- ===== Header and navigation ===== -->
   <header class="site-header">
     <div class="brand-banner">
       <p class="brand-title">SOCIALIZE <span>powered by Enactus TRU</span></p>
@@ -20,82 +22,142 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="organizers.html">For organizers</a></li>
         <li><a href="sponsors.html">For sponsors</a></li>
-        <li><a href="work.html">Our work</a></li>
+        <li><a href="work.html" class="active-nav" aria-current="page">Our work</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="main-content" class="page-wrapper">
+
     <section class="page-intro">
-      <h1>Our Work in Kamloops</h1>
-      <p>Real sponsorship matchmaking built alongside local event organizers and Kamloops businesses.</p>
+      <h1>Our work: KamCon 2026</h1>
+      <p>KamCon 2026 is the one event Socialize has delivered so far. This page shows it as it was.</p>
     </section>
 
-    <!-- Featured KamCon 2026 case study and organizer quote -->
+    <!-- ===== Case study: video on the left, what we did on the right (CSS GRID) ===== -->
     <section class="featured-case-section" aria-labelledby="kamcon-heading">
-      <h2 id="kamcon-heading">Featured Case Study: KamCon 2026</h2>
+      <h2 id="kamcon-heading">Tabletop gaming convention, TRU Campus Activity Centre</h2>
       <div class="how-grid">
         <div class="video-panel">
-          <img class="case-study-img" src="images/kamcon-banner.jpg" alt="KamCon 2026 tabletop gaming convention at TRU Campus Activity Centre">
-          <p class="media-caption">KamCon 2026 &middot; Thompson Rivers University Campus Activity Centre &middot; September 25&ndash;27, 2026</p>
+          <!-- FILE NEEDED: media/kamcon-highlight.mp4 (keep it short). Poster reuses images/kamcon-poster.jpg -->
+          <video controls preload="metadata" poster="images/kamcon-poster.jpg">
+            <source src="media/kamcon-highlight.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+          </video>
+          <p class="media-caption">KamCon 2026 highlights, September 25&ndash;27, 2026.</p>
         </div>
 
         <div>
-          <h3>Event Overview</h3>
-          <p>KamCon 2026 brought tabletop gaming enthusiasts, students, and community members together at the TRU Campus Activity Centre for a three-day convention.</p>
-          <p>Socialize worked directly with the organizing committee to structure local sponsorship packages, coordinate outreach to Kamloops businesses, and align sponsor visibility with convention activities.</p>
-
-          <blockquote class="case-quote">
-            <p>&ldquo;Working with Socialize gave our organizing team structured sponsorship outreach so we could stay focused on running KamCon for our attendees.&rdquo;</p>
-            <footer>&mdash; <strong>KamCon 2026 Organizing Committee</strong></footer>
-          </blockquote>
+          <h3>What we did</h3>
+          <ul>
+            <li>Built the sponsorship package.</li>
+            <li>Contacted local businesses.</li>
+            <li>Handled the agreements.</li>
+            <li>Delivered post-event reports.</li>
+            <!-- TODO (team): confirm "eight sponsors" with the organizer -->
+            <li>Worked alongside the eight sponsors already in place.</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- Confirmed KamCon 2026 scope table -->
+    <!-- ===== Child safety: stated before anyone asks. The footer link jumps here (#child-safety) ===== -->
+    <section id="child-safety" class="page-intro" aria-labelledby="safety-heading">
+      <h2 id="safety-heading">Child safety</h2>
+      <p class="safety-note">Wide shots only. No photographs of individual children.</p>
+      <p>Photographs, quotes and figures on this site appear only with the organizer's permission.</p>
+    </section>
+
+    <!-- ===== Image gallery (CSS GRID) ===== -->
+    <section class="featured-case-section" aria-labelledby="gallery-heading">
+      <h2 id="gallery-heading">Photos from KamCon 2026</h2>
+      <div class="gallery-grid">
+
+        <!-- Static image (not a link) -->
+        <figure class="gallery-item">
+          <!-- FILE NEEDED: images/kamcon-banner.jpg -->
+          <img src="images/kamcon-banner.jpg" alt="Wide view of KamCon 2026 at the TRU Campus Activity Centre">
+          <figcaption>The convention floor.</figcaption>
+        </figure>
+
+        <!-- Clickable image + semi-transparent (opacity 0.65) -> opens the full-size photo -->
+        <figure class="gallery-item">
+          <a href="images/kamcon-crowd.jpg" target="_blank" rel="noopener">
+            <!-- FILE NEEDED: images/kamcon-crowd.jpg -->
+            <img class="img-faded" src="images/kamcon-crowd.jpg" alt="Wide shot of attendees at KamCon 2026">
+          </a>
+          <figcaption>Attendees (click to enlarge).</figcaption>
+        </figure>
+
+        <!-- Clickable image + semi-transparent (opacity 0.65) -> opens the full-size photo -->
+        <figure class="gallery-item">
+          <a href="images/kamcon-venue.jpg" target="_blank" rel="noopener">
+            <!-- FILE NEEDED: images/kamcon-venue.jpg -->
+            <img class="img-faded" src="images/kamcon-venue.jpg" alt="The KamCon 2026 venue with sponsor signage">
+          </a>
+          <figcaption>The venue (click to enlarge).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== Results table: ONLY figures the organizer has confirmed ===== -->
     <section class="table-section">
-      <h2>Confirmed KamCon 2026 Delivery Summary</h2>
+      <h2>KamCon 2026 results</h2>
       <div class="table-scroll">
         <table class="data-table">
-          <caption>Verified project scope and deliverables for KamCon 2026</caption>
+          <caption>Table 3. KamCon 2026 details confirmed with the organizer</caption>
           <thead>
             <tr>
-              <th scope="col">Project Area</th>
-              <th scope="col">Confirmed Details</th>
+              <th scope="col">Measure</th>
+              <th scope="col">Result</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Event &amp; Venue</td>
-              <td>KamCon 2026 &mdash; TRU Campus Activity Centre, Kamloops, BC</td>
+              <td>Event</td>
+              <td>KamCon 2026, a tabletop gaming convention</td>
             </tr>
             <tr>
-              <td>Event Dates</td>
+              <td>Venue</td>
+              <td>TRU Campus Activity Centre, Kamloops, BC</td>
+            </tr>
+            <tr>
+              <td>Dates</td>
               <td>September 25&ndash;27, 2026</td>
             </tr>
             <tr>
-              <td>Socialize Role</td>
-              <td>Sponsorship package structuring, local Kamloops business outreach, and organizer-sponsor introductions</td>
+              <td>Sponsors already in place</td>
+              <td>Eight</td>
             </tr>
+            <!-- TODO (team): add rows ONLY for figures the organizer confirmed in writing.
+                 Never add projections. Copy this row for each figure:
             <tr>
-              <td>Governance &amp; Permissions</td>
-              <td>All event details published with organizer permission; direct sponsor agreements retained by the organizer</td>
+              <td>Measure name</td>
+              <td>Confirmed figure</td>
             </tr>
+            -->
           </tbody>
         </table>
       </div>
+      <p class="table-note">Every number here is the organizer's confirmed figure, never a projection.</p>
     </section>
 
-    <!-- Anchor target (#child-safety) linked from the footer on all pages -->
-    <section id="child-safety" class="page-intro" aria-labelledby="safety-heading">
-      <h2 id="safety-heading">Child Safety &amp; Community Event Policy</h2>
-      <p>Socialize is committed to safe, ethical community partnerships across Kamloops. For any event involving youth or families, we require clear organizer oversight, age-appropriate sponsor activations, and strict adherence to Thompson Rivers University and provincial safety standards. We do not publish identifiable photos of minors without verified parental or guardian consent.</p>
+    <!-- ===== Organizer quote =====
+         TODO (team): get the organizer's exact words and written permission.
+         Then delete the comment markers around this section and paste the real quote.
+
+    <section class="featured-case-section">
+      <h2>In the organizer's words</h2>
+      <blockquote class="case-quote">
+        <p>&ldquo;PASTE THE EXACT QUOTE HERE&rdquo;</p>
+        <footer>&mdash; <strong>Organizer name</strong>, KamCon organizer (used with permission)</footer>
+      </blockquote>
     </section>
+    -->
   </main>
 
-  <!-- Shared site footer -->
+  <!-- ===== Footer ===== -->
   <footer class="site-footer">
     <div class="footer-links">
       <a href="contact.html#about-enactus">About Enactus TRU</a>
