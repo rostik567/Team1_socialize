@@ -5,11 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Socialize connects Kamloops event organizers with local businesses for event sponsorships through Enactus TRU.">
   <title>Socialize | Sponsorship Matchmaking for Kamloops Events</title>
+  <!-- Shared base styles + page-specific Grid/Float/component rules -->
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/layouts.css">
+  <!-- defer ensures DOM elements exist before countdown and footer date scripts run -->
   <script src="js/main.js" defer></script>
 </head>
 <body>
+  <!-- Shared site header and 5-page navigation bar -->
   <header class="site-header">
     <div class="brand-banner">
       <p class="brand-title">SOCIALIZE <span>powered by Enactus TRU</span></p>
@@ -26,6 +29,7 @@
   </header>
 
   <main id="main-content" class="page-wrapper">
+    <!-- Hero banner with live sponsorship intake countdown (#countdown-box in js/main.js) -->
     <section class="hero-section">
       <h1>We connect Kamloops events with the businesses that want to sponsor them.</h1>
       <p class="hero-subtext">Sponsorship matchmaking built for Kamloops community events and local businesses.</p>
@@ -35,6 +39,7 @@
       </div>
     </section>
 
+    <!-- Two-column CSS Grid split routing organizers and sponsors to dedicated pages -->
     <section class="split-grid-section" aria-label="Choose your path">
       <article class="path-card organizer-card">
         <h2>I'M RUNNING AN EVENT</h2>
@@ -57,6 +62,7 @@
       </article>
     </section>
 
+    <!-- How It Works: HTML5 video overview + animated 3-step process -->
     <section class="how-it-works-section">
       <h2>How It Works</h2>
       <div class="how-grid">
@@ -85,6 +91,7 @@
       </div>
     </section>
 
+    <!-- Featured KamCon 2026 preview linking to full case study on work.html -->
     <section class="featured-case-section">
       <h2>One Event Delivered &mdash; KamCon 2026</h2>
       <a href="work.html" class="case-banner-link">
@@ -97,6 +104,7 @@
     </section>
   </main>
 
+  <!-- Shared site footer (#last-updated populated by js/main.js) -->
   <footer class="site-footer">
     <div class="footer-links">
       <a href="contact.html#about-enactus">About Enactus TRU</a>

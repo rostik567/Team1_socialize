@@ -8,9 +8,11 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/layouts.css">
   <script src="js/main.js" defer></script>
+  <!-- Client-side validation and live-region feedback handled in js/forms.js -->
   <script src="js/forms.js" defer></script>
 </head>
 <body>
+  <!-- Shared site header and 5-page navigation bar -->
   <header class="site-header">
     <div class="brand-banner">
       <p class="brand-title">SOCIALIZE <span>powered by Enactus TRU</span></p>
@@ -32,6 +34,7 @@
       <p>Have a question about sponsorship matchmaking in Kamloops? Reach out to our Enactus TRU team directly or send a message below.</p>
     </section>
 
+    <!-- Direct contact info + #about-enactus footer anchor target -->
     <section class="split-grid-section" aria-label="Contact information and Enactus TRU overview">
       <article class="path-card organizer-card">
         <h2>Direct Contact Details</h2>
@@ -49,6 +52,7 @@
       </article>
     </section>
 
+    <!-- General inquiry form (validated via HTML5 attributes + js/forms.js) -->
     <section class="form-section">
       <h2>Send Us a Message</h2>
       <form id="contact-form" class="styled-form" novalidate>
@@ -81,6 +85,7 @@
       </form>
     </section>
 
+    <!-- #faq footer anchor target -->
     <section id="faq" class="page-intro" aria-labelledby="faq-heading">
       <h2 id="faq-heading">Frequently Asked Questions</h2>
       <h3>Do event organizers pay anything up front?</h3>
@@ -93,12 +98,14 @@
       <p>Yes. Sponsors review matched local events, audience details, and tier options before committing.</p>
     </section>
 
+    <!-- #privacy footer anchor target -->
     <section id="privacy" class="page-intro" aria-labelledby="privacy-heading">
       <h2 id="privacy-heading">Privacy Policy</h2>
       <p>Information submitted through Socialize forms is used solely to evaluate sponsorship fit and coordinate introductions between Kamloops event organizers and prospective sponsors. We never sell or distribute contact information to third parties.</p>
     </section>
   </main>
 
+  <!-- Shared site footer -->
   <footer class="site-footer">
     <div class="footer-links">
       <a href="contact.html#about-enactus">About Enactus TRU</a>

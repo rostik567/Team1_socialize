@@ -1,9 +1,18 @@
+/* ==========================================================================
+   Socialize - Page Layouts, Components & Responsive Rules (css/layouts.css)
+   Contains:
+   1. CSS Grid layouts (used on index.html, sponsors.html, work.html, contact.html)
+   2. CSS Float layout (used exclusively on organizers.html)
+   3. Data tables, HTML5 form focus validation, CSS animations, & mobile queries
+   ========================================================================== */
+
 .page-wrapper {
   max-width: 1100px;
   margin: 0 auto;
   padding: 0 16px;
 }
 
+/* --- Countdown Display (Homepage Hero) --- */
 .countdown-wrapper {
   margin-top: 20px;
 }
@@ -25,6 +34,7 @@
   letter-spacing: 0.06em;
 }
 
+/* --- 1. CSS Grid Two-Column Split Cards --- */
 .split-grid-section {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -63,6 +73,7 @@
   margin-bottom: 20px;
 }
 
+/* --- Buttons --- */
 .btn {
   display: inline-block;
   padding: 10px 18px;
@@ -70,6 +81,10 @@
   text-decoration: none;
   font-weight: bold;
   color: #ffffff;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
@@ -87,6 +102,7 @@
   background-color: var(--coral);
 }
 
+/* --- Homepage "How It Works" & Featured Case Study Sections --- */
 .how-it-works-section,
 .featured-case-section {
   background-color: #ffffff;
@@ -124,6 +140,7 @@
   gap: 14px;
 }
 
+/* Keyframe animation for the numbered steps */
 @keyframes stepFadeSlide {
   from {
     opacity: 0;
@@ -178,17 +195,7 @@
   gap: 8px;
 }
 
-@media (max-width: 768px) {
-  .split-grid-section,
-  .how-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .countdown-display {
-    font-size: 1.05rem;
-  }
-}
-
+/* --- Shared Content Containers --- */
 .page-intro,
 .table-section,
 .form-section {
@@ -206,10 +213,12 @@
   color: var(--navy);
 }
 
+/* --- 2. CSS Float Layout (organizers.html) --- */
 .float-container {
   margin: 24px 0;
 }
 
+/* Clearfix prevents parent container collapse around floated columns */
 .clearfix::after {
   content: "";
   display: table;
@@ -242,6 +251,7 @@
   color: var(--navy);
 }
 
+/* --- 3. Business Data Tables --- */
 .table-scroll {
   overflow-x: auto;
 }
@@ -276,6 +286,7 @@
   background-color: var(--panel);
 }
 
+/* --- HTML5 Forms & Inline :focus Validation States --- */
 .styled-form {
   display: grid;
   gap: 16px;
@@ -313,6 +324,7 @@
   box-shadow: 0 0 0 3px rgba(11, 36, 68, 0.22);
 }
 
+/* Highlight invalid vs. valid required inputs while focused */
 .form-group input:required:invalid:focus,
 .form-group select:required:invalid:focus,
 .form-group textarea:required:invalid:focus {
@@ -327,11 +339,26 @@
   box-shadow: 0 0 0 3px hsla(152, 62%, 30%, 0.2);
 }
 
+.form-feedback {
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+/* --- Responsive Mobile Breakpoint (< 768px) --- */
 @media (max-width: 768px) {
+  .split-grid-section,
+  .how-grid {
+    grid-template-columns: 1fr;
+  }
+
   .float-col-left,
   .float-col-right {
     float: none;
     width: 100%;
     margin-bottom: 18px;
+  }
+
+  .countdown-display {
+    font-size: 1.05rem;
   }
 }

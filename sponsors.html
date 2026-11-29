@@ -8,9 +8,11 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/layouts.css">
   <script src="js/main.js" defer></script>
+  <!-- Client-side validation and live-region feedback handled in js/forms.js -->
   <script src="js/forms.js" defer></script>
 </head>
 <body>
+  <!-- Shared site header and 5-page navigation bar -->
   <header class="site-header">
     <div class="brand-banner">
       <p class="brand-title">SOCIALIZE <span>powered by Enactus TRU</span></p>
@@ -32,6 +34,7 @@
       <p>Connect your Kamloops business directly with vetted local events, real audiences, and clear sponsorship packages.</p>
     </section>
 
+    <!-- Two-column CSS Grid cards highlighting sponsor benefits and matching flow -->
     <section class="split-grid-section" aria-label="Sponsor benefits">
       <article class="path-card organizer-card">
         <h2>Why Sponsor Through Socialize</h2>
@@ -52,6 +55,7 @@
       </article>
     </section>
 
+    <!-- Sponsorship tiers comparison table -->
     <section class="table-section">
       <h2>Typical Event Sponsorship Tiers</h2>
       <div class="table-scroll">
@@ -85,6 +89,7 @@
       </div>
     </section>
 
+    <!-- Sponsor preference form (validated via HTML5 attributes + js/forms.js) -->
     <section class="form-section">
       <h2>Tell Us What You Want to Sponsor</h2>
       <form id="sponsor-form" class="styled-form" novalidate>
@@ -123,6 +128,7 @@
     </section>
   </main>
 
+  <!-- Shared site footer -->
   <footer class="site-footer">
     <div class="footer-links">
       <a href="contact.html#about-enactus">About Enactus TRU</a>

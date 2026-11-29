@@ -8,9 +8,11 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/layouts.css">
   <script src="js/main.js" defer></script>
+  <!-- Client-side validation and status feedback handled in js/forms.js -->
   <script src="js/forms.js" defer></script>
 </head>
 <body>
+  <!-- Shared site header and 5-page navigation bar -->
   <header class="site-header">
     <div class="brand-banner">
       <p class="brand-title">SOCIALIZE <span>powered by Enactus TRU</span></p>
@@ -32,6 +34,7 @@
       <p>Focus on running a great Kamloops event while Socialize handles sponsorship packaging and local business outreach.</p>
     </section>
 
+    <!-- CSS Float two-column layout (.clearfix prevents container collapse) -->
     <section class="float-container clearfix" aria-label="Organizer service overview">
       <article class="float-col-left">
         <h2>What We Actually Do</h2>
@@ -50,6 +53,7 @@
       </aside>
     </section>
 
+    <!-- Service responsibility breakdown table -->
     <section class="table-section">
       <h2>Organizer Service Breakdown</h2>
       <div class="table-scroll">
@@ -83,6 +87,7 @@
       </div>
     </section>
 
+    <!-- Organizer intake form (validated via HTML5 attributes + js/forms.js) -->
     <section class="form-section">
       <h2>Tell Us About Your Event</h2>
       <form id="organizer-form" class="styled-form" novalidate>
@@ -116,6 +121,7 @@
     </section>
   </main>
 
+  <!-- Shared site footer -->
   <footer class="site-footer">
     <div class="footer-links">
       <a href="contact.html#about-enactus">About Enactus TRU</a>
