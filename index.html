@@ -16,7 +16,7 @@
     </div>
     <nav class="main-nav" aria-label="Primary Navigation">
       <ul>
-        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html" class="active-nav">Home</a></li>
         <li><a href="organizers.html">For organizers</a></li>
         <li><a href="sponsors.html">For sponsors</a></li>
         <li><a href="work.html">Our work</a></li>
@@ -25,11 +25,75 @@
     </nav>
   </header>
 
-  <main id="main-content">
+  <main id="main-content" class="page-wrapper">
     <section class="hero-section">
       <h1>We connect Kamloops events with the businesses that want to sponsor them.</h1>
-      <p>Sponsorship matchmaking built for Kamloops community events and local businesses.</p>
-      <div id="countdown-box" aria-live="polite">Loading sponsorship deadline countdown...</div>
+      <p class="hero-subtext">Sponsorship matchmaking built for Kamloops community events and local businesses.</p>
+      <div class="countdown-wrapper">
+        <p class="countdown-label">Next sponsorship intake deadline:</p>
+        <div id="countdown-box" class="countdown-display" aria-live="polite">Calculating deadline...</div>
+      </div>
+    </section>
+
+    <section class="split-grid-section" aria-label="Choose your path">
+      <article class="path-card organizer-card">
+        <h2>I'M RUNNING AN EVENT</h2>
+        <ul>
+          <li>We find your sponsors.</li>
+          <li>You keep the relationships.</li>
+          <li>No cost until we bring one in.</li>
+        </ul>
+        <a href="organizers.html" class="btn btn-crimson">Tell us about your event</a>
+      </article>
+
+      <article class="path-card sponsor-card">
+        <h2>I WANT TO SPONSOR</h2>
+        <ul>
+          <li>See which events fit you.</li>
+          <li>Local audiences, named.</li>
+          <li>You choose the level.</li>
+        </ul>
+        <a href="sponsors.html" class="btn btn-coral">Tell us what you want</a>
+      </article>
+    </section>
+
+    <section class="how-it-works-section">
+      <h2>How It Works</h2>
+      <div class="how-grid">
+        <div class="video-panel">
+          <video controls preload="metadata" poster="images/kamcon-poster.jpg">
+            <source src="media/socialize-intro.mp4" type="video/mp4">
+            Your browser does not support HTML5 video. Socialize builds sponsorship packages, contacts local businesses, and connects sponsors with Kamloops events.
+          </video>
+          <p class="media-caption">What Socialize does for Kamloops events (40 sec overview)</p>
+        </div>
+
+        <ol class="steps-list">
+          <li class="step-item">
+            <strong>1. You tell us about your event</strong>
+            <p>Share your event date, expected attendance, and audience details.</p>
+          </li>
+          <li class="step-item">
+            <strong>2. We build the package and make the calls</strong>
+            <p>We structure clear sponsor tiers and reach out to matching Kamloops businesses.</p>
+          </li>
+          <li class="step-item">
+            <strong>3. Sponsors sign, you get paid</strong>
+            <p>You approve every agreement and build lasting local partnerships.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="featured-case-section">
+      <h2>One Event Delivered &mdash; KamCon 2026</h2>
+      <a href="work.html" class="case-banner-link">
+        <img src="images/kamcon-banner.jpg" alt="KamCon 2026 tabletop gaming convention at TRU Campus Activity Centre">
+        <div class="case-banner-caption">
+          <strong>KamCon 2026 &middot; TRU Campus Activity Centre &middot; September 25&ndash;27</strong>
+          <span>View confirmed results and organizer quote &rarr;</span>
+        </div>
+      </a>
     </section>
   </main>
 
