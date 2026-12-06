@@ -23,7 +23,7 @@ Each page uses only one layout technique. Flexbox is not used.
 
 - HTML5 (semantic tags, forms, table, video)
 - CSS3 (Grid, Float, RGBA/HSLA colours, transitions, animation, media queries; mobile-first)
-- Vanilla JavaScript (countdown, last-updated footer date, form validation with alerts)
+- Vanilla JavaScript (countdown, last-updated footer date, form validation with pop-up alerts and error messages beside each field)
 - No third-party frameworks or libraries
 
 ## Project Structure
@@ -39,9 +39,9 @@ Team1_Socialize/
 │   ├── styles.css      (shared look: palette, header, nav, hero, footer)
 │   └── layouts.css     (Grid, Float, components, forms, tables, animations)
 ├── js/
-│   ├── main.js         (footer date + countdown)
+│   ├── main.js         (footer date, countdown, equal-height boxes)
 │   └── forms.js        (form validation + alerts)
-├── images/             (kamcon-banner.jpg, kamcon-poster.jpg, kamcon-crowd.jpg, kamcon-venue.jpg)
+├── images/             (socialize-logo.svg, kamcon-banner.jpg, kamcon-poster.jpg, kamcon-crowd.jpg, kamcon-venue.jpg)
 ├── media/              (socialize-intro.mp4, kamcon-highlight.mp4)
 └── README.md
 ```

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Contact Socialize, powered by Enactus TRU in Kamloops, BC. Also find the FAQ, privacy notice and details about Enactus TRU.">
   <meta name="author" content="Team 1 - COMP 2680">
+  <link rel="icon" href="images/socialize-logo.svg" type="image/svg+xml">
   <title>Contact | Socialize</title>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/layouts.css">
@@ -17,7 +18,14 @@
   <!-- ===== Header and navigation ===== -->
   <header class="site-header">
     <div class="brand-banner">
-      <p class="brand-title">SOCIALIZE <span>powered by Enactus TRU</span></p>
+      <!-- Logo + name. Clicking it also takes you back to the home page -->
+      <a href="index.html" class="brand-link">
+        <img class="brand-logo" src="images/socialize-logo.svg" alt="Socialize logo" width="56" height="56">
+        <span class="brand-text">
+          <span class="brand-name">Socialize</span>
+          <span class="brand-tagline">powered by Enactus TRU</span>
+        </span>
+      </a>
     </div>
     <nav class="main-nav" aria-label="Primary Navigation">
       <ul>
@@ -113,6 +121,11 @@
       <h2 id="privacy-heading">Privacy</h2>
       <p>This website does not store, save or send what you type into its forms. Nothing you enter leaves your browser. If you contact Socialize by email or phone, your details are used only to talk with you about sponsorship.</p>
     </section>
+
+    <!-- Back to Home link, bottom right -->
+    <div class="back-home">
+      <a href="index.html" class="btn">&larr; Back to Home</a>
+    </div>
   </main>
 
   <!-- ===== Footer ===== -->
@@ -135,4 +148,3 @@
   </footer>
 </body>
 </html>
-

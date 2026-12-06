@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Event organizers in Kamloops can work with Socialize to build sponsorship packages and reach local businesses.">
   <meta name="author" content="Team 1 - COMP 2680">
+  <link rel="icon" href="images/socialize-logo.svg" type="image/svg+xml">
   <title>For Organizers | Socialize</title>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/layouts.css">
@@ -17,7 +18,14 @@
   <!-- ===== Header and navigation ===== -->
   <header class="site-header">
     <div class="brand-banner">
-      <p class="brand-title">SOCIALIZE <span>powered by Enactus TRU</span></p>
+      <!-- Logo + name. Clicking it also takes you back to the home page -->
+      <a href="index.html" class="brand-link">
+        <img class="brand-logo" src="images/socialize-logo.svg" alt="Socialize logo" width="56" height="56">
+        <span class="brand-text">
+          <span class="brand-name">Socialize</span>
+          <span class="brand-tagline">powered by Enactus TRU</span>
+        </span>
+      </a>
     </div>
     <nav class="main-nav" aria-label="Primary Navigation">
       <ul>
@@ -61,48 +69,44 @@
       </aside>
     </section>
 
-    <!-- ===== Service table ===== -->
-    <section class="table-section">
-      <h2>Who does what</h2>
-      <div class="table-scroll">
-        <table class="data-table">
-          <caption>Table 1. Who does what at each stage of a sponsorship</caption>
-          <thead>
-            <tr>
-              <th scope="col">Stage</th>
-              <th scope="col">What Socialize does</th>
-              <th scope="col">What you do</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>1. Package</td>
-              <td>Builds the sponsorship package with you</td>
-              <td>Confirms your event date, venue and expected attendance</td>
-            </tr>
-            <tr>
-              <td>2. Outreach</td>
-              <td>Finds and contacts local businesses</td>
-              <td>Reviews the businesses we suggest</td>
-            </tr>
-            <tr>
-              <td>3. Back and forth</td>
-              <td>Handles questions and negotiation with sponsors</td>
-              <td>Answers any questions about your event</td>
-            </tr>
-            <tr>
-              <td>4. Approval</td>
-              <td>Sends you every number before it goes out</td>
-              <td>Approves each agreement</td>
-            </tr>
-            <tr>
-              <td>5. After the event</td>
-              <td>Steps back once the sponsor is confirmed</td>
-              <td>Keeps the relationship with the sponsor</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+    <!-- ===== Waterfall flow chart: each stage finishes before the next begins =====
+         Built with plain block boxes and stepped left margins (no Grid, no Flexbox),
+         so this page stays Float-only. -->
+    <section class="table-section" aria-labelledby="waterfall-heading">
+      <h2 id="waterfall-heading">How a sponsorship moves, step by step</h2>
+      <p>Each stage finishes before the next one begins, like water stepping down a waterfall.</p>
+      <ol class="waterfall">
+        <li class="waterfall-step">
+          <span class="step-number">1</span>
+          <h3>Package</h3>
+          <p><strong>Socialize:</strong> Builds the sponsorship package with you.</p>
+          <p><strong>You:</strong> Confirm your event date, venue and expected attendance.</p>
+        </li>
+        <li class="waterfall-step">
+          <span class="step-number">2</span>
+          <h3>Outreach</h3>
+          <p><strong>Socialize:</strong> Finds and contacts local businesses.</p>
+          <p><strong>You:</strong> Review the businesses we suggest.</p>
+        </li>
+        <li class="waterfall-step">
+          <span class="step-number">3</span>
+          <h3>Back and forth</h3>
+          <p><strong>Socialize:</strong> Handles questions and negotiation with sponsors.</p>
+          <p><strong>You:</strong> Answer any questions about your event.</p>
+        </li>
+        <li class="waterfall-step">
+          <span class="step-number">4</span>
+          <h3>Approval</h3>
+          <p><strong>Socialize:</strong> Sends you every number before it goes out.</p>
+          <p><strong>You:</strong> Approve each agreement.</p>
+        </li>
+        <li class="waterfall-step">
+          <span class="step-number">5</span>
+          <h3>After the event</h3>
+          <p><strong>Socialize:</strong> Steps back once the sponsor is confirmed.</p>
+          <p><strong>You:</strong> Keep the relationship with the sponsor.</p>
+        </li>
+      </ol>
     </section>
 
     <!-- ===== Organizer intake form (widgets: text, date, number, email, textarea) ===== -->
@@ -136,11 +140,16 @@
 
         <div class="form-group">
           <label for="past-efforts">What have you already tried to find sponsors? *</label>
-          <textarea id="past-efforts" name="pastEfforts" rows="4" required placeholder="Past sponsors, businesses you contacted, or what you are aiming for."></textarea>
+          <textarea id="past-efforts" name="pastEfforts" rows="4" required data-name="This answer" placeholder="Past sponsors, businesses you contacted, or what you are aiming for."></textarea>
         </div>
 
         <button type="submit" class="btn btn-crimson">Send event details</button>
       </form>
+
+      <!-- Back to Home link, bottom right -->
+      <div class="back-home">
+        <a href="index.html" class="btn">&larr; Back to Home</a>
+      </div>
     </section>
   </main>
 

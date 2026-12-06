@@ -12,516 +12,631 @@
    multi-column Grid and Float layouts for tablets and desktops.
    ========================================================================== */
 
-   .page-wrapper {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 16px;
+.page-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ---------- 1. White content boxes used on every page ---------- */
+.page-intro,
+.table-section,
+.form-section,
+.how-it-works-section,
+.featured-case-section {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 24px;
+  margin: 24px 0;
+  box-shadow: 0 3px 10px var(--card-shadow);
+}
+
+.page-intro h1,
+.page-intro h2,
+.table-section h2,
+.form-section h2,
+.how-it-works-section h2,
+.featured-case-section h2 {
+  margin-top: 0;
+  color: var(--navy);
+}
+
+/* ---------- 2. Countdown (home page hero) ---------- */
+.countdown-wrapper {
+  margin-top: 20px;
+}
+
+.countdown-label {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+}
+
+.countdown-display {
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid hsla(0, 0%, 100%, 0.45);
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-size: 1.05rem;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- 3. CSS GRID containers (one column on phones) ---------- */
+.split-grid-section,
+.how-grid,
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.split-grid-section {
+  margin: 28px 0;
+}
+
+.how-grid {
+  align-items: start;
+}
+
+/* Numbered steps list on the home page is also a Grid */
+.steps-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+
+/* ---------- 4. Cards ---------- */
+.path-card {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 4px 12px var(--card-shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.path-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
+}
+
+.organizer-card {
+  border-top: 5px solid var(--crimson);
+}
+
+.sponsor-card {
+  border-top: 5px solid var(--coral);
+}
+
+.path-card h2 {
+  margin-top: 0;
+  color: var(--navy);
+}
+
+.path-card ul {
+  padding-left: 20px;
+  margin-bottom: 20px;
+}
+
+/* ---------- 5. Buttons ---------- */
+.btn,
+.btn:link,
+.btn:visited {
+  display: inline-block;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--navy);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover,
+.btn:focus {
+  transform: translateY(-2px);
+  opacity: 0.94;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
+}
+
+.btn:focus {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn.btn-crimson {
+  background-color: var(--crimson);
+}
+
+.btn.btn-coral {
+  background-color: var(--coral);
+}
+
+/* ---------- 6. Video, images and captions (all responsive) ---------- */
+video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background-color: var(--navy);
+}
+
+.media-caption {
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+
+/* Gallery items: images clip inside the rounded frame so the hover zoom looks tidy */
+.gallery-item {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background-color: #ffffff;
+}
+
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.gallery-item figcaption {
+  padding: 10px 14px;
+  font-size: 0.9rem;
+}
+
+/* OPACITY requirement: these two images are visibly semi-transparent
+   and become fully solid on hover. */
+.img-faded {
+  opacity: 0.65;
+}
+
+.gallery-item a:hover .img-faded,
+.gallery-item a:focus .img-faded {
+  opacity: 1;
+  transform: scale(1.03);
+}
+
+/* Home page: clickable KamCon banner that links to the case study */
+.case-banner-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: box-shadow 0.25s ease;
+}
+
+.case-banner-link:hover,
+.case-banner-link:focus {
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
+}
+
+.case-banner-link img {
+  display: block;
+  width: 100%;
+  max-height: 280px;
+  height: auto;
+  object-fit: cover;
+}
+
+.case-banner-caption {
+  padding: 14px 18px;
+  background-color: var(--panel);
+}
+
+.case-banner-caption strong,
+.case-banner-caption span {
+  display: block;
+}
+
+.case-banner-caption span {
+  margin-top: 4px;
+}
+
+/* ---------- 7. Steps animation (home page) ---------- */
+@keyframes stepFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
-  
-  /* ---------- 1. White content boxes used on every page ---------- */
-  .page-intro,
-  .table-section,
-  .form-section,
-  .how-it-works-section,
-  .featured-case-section {
-    background-color: #ffffff;
-    border-radius: 8px;
-    padding: 24px;
-    margin: 24px 0;
-    box-shadow: 0 3px 10px var(--card-shadow);
-  }
-  
-  .page-intro h1,
-  .page-intro h2,
-  .table-section h2,
-  .form-section h2,
-  .how-it-works-section h2,
-  .featured-case-section h2 {
-    margin-top: 0;
-    color: var(--navy);
-  }
-  
-  /* ---------- 2. Countdown (home page hero) ---------- */
-  .countdown-wrapper {
-    margin-top: 20px;
-  }
-  
-  .countdown-label {
-    margin: 0 0 8px;
-    font-size: 0.95rem;
-  }
-  
-  .countdown-display {
-    display: inline-block;
-    background-color: rgba(255, 255, 255, 0.14);
-    border: 1px solid hsla(0, 0%, 100%, 0.45);
-    border-radius: 6px;
-    padding: 10px 16px;
-    font-size: 1.05rem;
-    font-weight: bold;
-    letter-spacing: 0.06em;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
-  }
-  
-  /* ---------- 3. CSS GRID containers (one column on phones) ---------- */
-  .split-grid-section,
-  .how-grid,
-  .gallery-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  
-  .split-grid-section {
-    margin: 28px 0;
-  }
-  
-  .how-grid {
-    align-items: start;
-  }
-  
-  /* Numbered steps list on the home page is also a Grid */
-  .steps-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    gap: 14px;
-  }
-  
-  /* ---------- 4. Cards ---------- */
-  .path-card {
-    background-color: #ffffff;
-    border-radius: 8px;
-    padding: 24px;
-    box-shadow: 0 4px 12px var(--card-shadow);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-  }
-  
-  .path-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
-  }
-  
-  .organizer-card {
-    border-top: 5px solid var(--crimson);
-  }
-  
-  .sponsor-card {
-    border-top: 5px solid var(--coral);
-  }
-  
-  .path-card h2 {
-    margin-top: 0;
-    color: var(--navy);
-  }
-  
-  .path-card ul {
-    padding-left: 20px;
-    margin-bottom: 20px;
-  }
-  
-  /* ---------- 5. Buttons ---------- */
-  .btn,
-  .btn:link,
-  .btn:visited {
-    display: inline-block;
-    padding: 10px 18px;
-    border: none;
-    border-radius: 6px;
-    background-color: var(--navy);
-    color: #ffffff;
-    font-family: inherit;
-    font-size: 1rem;
-    font-weight: bold;
-    text-decoration: none;
-    cursor: pointer;
-    transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
-  }
-  
-  .btn:hover,
-  .btn:focus {
-    transform: translateY(-2px);
-    opacity: 0.94;
-    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
-  }
-  
-  .btn:focus {
-    outline: 3px solid var(--navy);
-    outline-offset: 2px;
-  }
-  
-  .btn:active {
+  to {
+    opacity: 1;
     transform: translateY(0);
   }
-  
-  .btn.btn-crimson {
-    background-color: var(--crimson);
+}
+
+.step-item {
+  background-color: var(--panel);
+  border-left: 4px solid var(--navy);
+  border-radius: 6px;
+  padding: 12px 16px;
+  animation: stepFadeSlide 0.5s ease both;
+}
+
+.step-item:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.step-item:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.step-item p {
+  margin: 4px 0 0;
+}
+
+/* ---------- 8. Quote and child-safety note (work page) ---------- */
+.case-quote {
+  margin: 18px 0;
+  padding: 14px 18px;
+  background-color: var(--panel);
+  border-left: 4px solid var(--crimson);
+  border-radius: 6px;
+}
+
+.safety-note {
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  border: 2px dashed var(--crimson);       /* dashed border style */
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+/* ---------- 9. CSS FLOAT layout (organizers.html only) ---------- */
+/* On phones the two columns simply stack. Floats start at 769px (bottom of file). */
+.float-container {
+  margin: 24px 0;
+}
+
+.float-col-left,
+.float-col-right {
+  width: 100%;
+  margin-bottom: 18px;
+  padding: 24px;
+  border-radius: 8px;
+  box-shadow: 0 3px 10px var(--card-shadow);
+}
+
+.float-col-left {
+  background-color: #ffffff;
+  border-top: 5px solid var(--navy);
+}
+
+.float-col-right {
+  background-color: var(--panel);
+  border-top: 5px solid var(--crimson);
+}
+
+.float-col-left h2,
+.float-col-right h2 {
+  margin-top: 0;
+  color: var(--navy);
+}
+
+.float-col-right .btn {
+  margin-top: 14px;                 /* breathing room above the button */
+}
+
+/* Clearfix: stops the parent box collapsing around floated children */
+.clearfix::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* ---------- 10. Tables ---------- */
+.table-scroll {
+  overflow-x: auto;                 /* wide tables scroll sideways on phones */
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+.data-table caption {
+  caption-side: top;
+  text-align: center;               /* caption is centred over the table */
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.data-table th,
+.data-table td {
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  padding: 12px 14px;               /* cell padding */
+  text-align: left;
+}
+
+.data-table thead th {
+  background-color: var(--navy);    /* coloured header row */
+  color: #ffffff;
+}
+
+.data-table tbody tr:nth-child(even) {
+  background-color: var(--panel);   /* alternating row colours */
+}
+
+.table-note {
+  font-size: 0.9rem;
+  font-style: italic;
+  margin-top: 10px;
+}
+
+/* ---------- 11. Forms ---------- */
+.styled-form {
+  max-width: 680px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;                      /* responsive: fills its container */
+  padding: 10px 12px;
+  border: 1.5px solid rgba(15, 23, 42, 0.25);
+  border-radius: 6px;
+  background-color: #ffffff;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Inline validation with the :focus pseudo-class.
+   While a field has focus it turns red if its value is invalid and green if valid. */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(11, 36, 68, 0.22);
+}
+
+.form-group input:required:invalid:focus,
+.form-group select:required:invalid:focus,
+.form-group textarea:required:invalid:focus {
+  border-color: var(--crimson);
+  box-shadow: 0 0 0 3px rgba(122, 16, 38, 0.2);
+}
+
+.form-group input:required:valid:focus,
+.form-group select:required:valid:focus,
+.form-group textarea:required:valid:focus {
+  border-color: var(--valid-green);
+  box-shadow: 0 0 0 3px hsla(152, 62%, 30%, 0.2);
+}
+
+/* Fields flagged by forms.js after a failed submit */
+.form-group input[aria-invalid="true"],
+.form-group select[aria-invalid="true"],
+.form-group textarea[aria-invalid="true"] {
+  border-color: var(--crimson);
+}
+
+/* Checkbox group (sponsor form) */
+.checkbox-group {
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1.5px solid rgba(15, 23, 42, 0.25);
+  border-radius: 6px;
+}
+
+.checkbox-group legend {
+  padding: 0 6px;
+  font-weight: bold;
+}
+
+.form-group.checkbox-group label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: normal;
+}
+
+.form-group input[type="checkbox"] {
+  width: auto;
+  padding: 0;
+  margin-right: 8px;
+}
+
+/* Range slider (sponsor form) */
+.form-group input[type="range"] {
+  padding: 0;
+  border: none;
+  cursor: pointer;
+}
+
+/* Error message written by forms.js next to the field that has the problem.
+   On phones it sits under the field; on wider screens it sits beside it. */
+.field-error {
+  display: block;
+  margin-top: 6px;
+  color: var(--crimson);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.field-error:empty {
+  display: none;
+}
+
+/* ---------- 11b. Waterfall flow chart (organizers page) ---------- */
+/* Plain block boxes with stepped left margins. No Grid, no Flexbox. */
+.waterfall {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+}
+
+.waterfall-step {
+  position: relative;
+  background-color: var(--panel);
+  border-left: 6px solid var(--step-color, var(--navy));
+  border-radius: 6px;
+  padding: 14px 16px 14px 60px;
+  margin-bottom: 30px;
+  box-shadow: 0 3px 8px var(--card-shadow);
+  animation: stepFadeSlide 0.5s ease both;
+}
+
+/* Colour shifts from navy to crimson as the steps go down */
+.waterfall-step:nth-child(1) { --step-color: hsl(216, 70%, 16%); }
+.waterfall-step:nth-child(2) { --step-color: hsl(236, 45%, 27%); margin-left: 12px; animation-delay: 0.1s; }
+.waterfall-step:nth-child(3) { --step-color: hsl(280, 36%, 28%); margin-left: 24px; animation-delay: 0.2s; }
+.waterfall-step:nth-child(4) { --step-color: hsl(332, 52%, 29%); margin-left: 36px; animation-delay: 0.3s; }
+.waterfall-step:nth-child(5) { --step-color: hsl(347, 76%, 27%); margin-left: 48px; animation-delay: 0.4s; }
+
+.step-number {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 32px;
+  height: 32px;
+  line-height: 32px;
+  text-align: center;
+  border-radius: 50%;
+  background-color: var(--step-color, var(--navy));
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.waterfall-step h3 {
+  margin: 0 0 6px;
+  color: var(--navy);
+}
+
+.waterfall-step p {
+  margin: 4px 0;
+}
+
+/* Down arrow in the gap under each step (not after the last one) */
+.waterfall-step::after {
+  content: "\2193";
+  position: absolute;
+  left: 22px;
+  bottom: -29px;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--crimson);
+}
+
+.waterfall-step:last-of-type::after {
+  content: none;
+}
+
+/* ---------- 11c. "Back to Home" link at the bottom right of each page ---------- */
+.back-home {
+  margin: 0;
+  padding-top: 24px;
+  text-align: right;
+}
+
+/* ---------- 12. Respect users who prefer less motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
   }
-  
-  .btn.btn-coral {
-    background-color: var(--coral);
+}
+
+/* ==========================================================================
+   13. TABLETS AND DESKTOPS (769px and wider)
+   ========================================================================== */
+@media (min-width: 769px) {
+  /* Grid: two equal columns */
+  .split-grid-section {
+    grid-template-columns: repeat(2, 1fr);
   }
-  
-  /* ---------- 6. Video, images and captions (all responsive) ---------- */
-  video {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    border-radius: 6px;
-    background-color: var(--navy);
+
+  /* Grid: video / text split */
+  .how-grid {
+    grid-template-columns: 1.15fr 1fr;
   }
-  
-  .media-caption {
-    font-size: 0.9rem;
-    margin-top: 8px;
+
+  /* Grid: three-image gallery */
+  .gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
-  
-  /* Gallery items: images clip inside the rounded frame so the hover zoom looks tidy */
-  .gallery-item {
-    margin: 0;
-    overflow: hidden;
-    border-radius: 8px;
-    border: 1px solid rgba(15, 23, 42, 0.14);
-    background-color: #ffffff;
-  }
-  
-  .gallery-item img {
-    display: block;
-    width: 100%;
-    height: auto;
-    transition: opacity 0.3s ease, transform 0.3s ease;
-  }
-  
-  .gallery-item figcaption {
-    padding: 10px 14px;
-    font-size: 0.9rem;
-  }
-  
-  /* OPACITY requirement: these two images are visibly semi-transparent
-     and become fully solid on hover. */
-  .img-faded {
-    opacity: 0.65;
-  }
-  
-  .gallery-item a:hover .img-faded,
-  .gallery-item a:focus .img-faded {
-    opacity: 1;
-    transform: scale(1.03);
-  }
-  
-  /* Home page: clickable KamCon banner that links to the case study */
-  .case-banner-link {
-    display: block;
-    color: inherit;
-    text-decoration: none;
-    border: 1px solid rgba(15, 23, 42, 0.14);
-    border-radius: 8px;
-    overflow: hidden;
-    transition: box-shadow 0.25s ease;
-  }
-  
-  .case-banner-link:hover,
-  .case-banner-link:focus {
-    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
-  }
-  
-  .case-banner-link img {
-    display: block;
-    width: 100%;
-    max-height: 280px;
-    height: auto;
-    object-fit: cover;
-  }
-  
-  .case-banner-caption {
-    padding: 14px 18px;
-    background-color: var(--panel);
-  }
-  
-  .case-banner-caption strong,
-  .case-banner-caption span {
-    display: block;
-  }
-  
-  .case-banner-caption span {
-    margin-top: 4px;
-  }
-  
-  /* ---------- 7. Steps animation (home page) ---------- */
-  @keyframes stepFadeSlide {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  
-  .step-item {
-    background-color: var(--panel);
-    border-left: 4px solid var(--navy);
-    border-radius: 6px;
-    padding: 12px 16px;
-    animation: stepFadeSlide 0.5s ease both;
-  }
-  
-  .step-item:nth-child(2) {
-    animation-delay: 0.15s;
-  }
-  
-  .step-item:nth-child(3) {
-    animation-delay: 0.3s;
-  }
-  
-  .step-item p {
-    margin: 4px 0 0;
-  }
-  
-  /* ---------- 8. Quote and child-safety note (work page) ---------- */
-  .case-quote {
-    margin: 18px 0;
-    padding: 14px 18px;
-    background-color: var(--panel);
-    border-left: 4px solid var(--crimson);
-    border-radius: 6px;
-  }
-  
-  .safety-note {
-    margin: 16px 0 0;
-    padding: 12px 16px;
-    border: 2px dashed var(--crimson);       /* dashed border style */
-    border-radius: 6px;
-    font-weight: 600;
-  }
-  
-  /* ---------- 9. CSS FLOAT layout (organizers.html only) ---------- */
-  /* On phones the two columns simply stack. Floats start at 769px (bottom of file). */
-  .float-container {
-    margin: 24px 0;
-  }
-  
-  .float-col-left,
-  .float-col-right {
-    width: 100%;
-    margin-bottom: 18px;
-    padding: 24px;
-    border-radius: 8px;
-    box-shadow: 0 3px 10px var(--card-shadow);
-  }
-  
+
+  /* Float: two equal columns (main.js also matches their heights) */
   .float-col-left {
-    background-color: #ffffff;
-    border-top: 5px solid var(--navy);
+    float: left;
+    width: 49%;
   }
-  
+
   .float-col-right {
-    background-color: var(--panel);
-    border-top: 5px solid var(--crimson);
+    float: right;
+    width: 49%;
   }
-  
-  .float-col-left h2,
-  .float-col-right h2 {
-    margin-top: 0;
-    color: var(--navy);
+
+  .countdown-display {
+    font-size: 1.35rem;
+    padding: 10px 18px;
   }
-  
-  /* Clearfix: stops the parent box collapsing around floated children */
-  .clearfix::after {
-    content: "";
-    display: table;
-    clear: both;
+
+  /* Waterfall: each step is 60% wide and steps 10% further right */
+  .waterfall-step {
+    width: 60%;
   }
-  
-  /* ---------- 10. Tables ---------- */
-  .table-scroll {
-    overflow-x: auto;                 /* wide tables scroll sideways on phones */
-  }
-  
-  .data-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 12px;
-  }
-  
-  .data-table caption {
-    caption-side: top;
-    text-align: left;
-    font-weight: bold;
-    margin-bottom: 10px;
-  }
-  
-  .data-table th,
-  .data-table td {
-    border: 1px solid rgba(15, 23, 42, 0.16);
-    padding: 12px 14px;               /* cell padding */
-    text-align: left;
-  }
-  
-  .data-table thead th {
-    background-color: var(--navy);    /* coloured header row */
-    color: #ffffff;
-  }
-  
-  .data-table tbody tr:nth-child(even) {
-    background-color: var(--panel);   /* alternating row colours */
-  }
-  
-  .table-note {
-    font-size: 0.9rem;
-    font-style: italic;
-    margin-top: 10px;
-  }
-  
-  /* ---------- 11. Forms ---------- */
-  .styled-form {
-    max-width: 680px;
-  }
-  
-  .form-group {
-    margin-bottom: 16px;
-  }
-  
-  .form-group label {
-    display: block;
-    margin-bottom: 6px;
-    font-weight: bold;
-  }
-  
-  .form-group input,
+
+  .waterfall-step:nth-child(1) { margin-left: 0; }
+  .waterfall-step:nth-child(2) { margin-left: 10%; }
+  .waterfall-step:nth-child(3) { margin-left: 20%; }
+  .waterfall-step:nth-child(4) { margin-left: 30%; }
+  .waterfall-step:nth-child(5) { margin-left: 40%; }
+
+  /* Forms: the field takes ~62% of the row and its error message sits
+     beside it (inline-block, no Flexbox) */
+  .form-group input:not([type="checkbox"]):not([type="range"]),
   .form-group select,
   .form-group textarea {
-    width: 100%;                      /* responsive: fills its container */
-    padding: 10px 12px;
-    border: 1.5px solid rgba(15, 23, 42, 0.25);
-    border-radius: 6px;
-    background-color: #ffffff;
-    font-family: inherit;
-    font-size: 1rem;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    display: inline-block;
+    width: 62%;
+    vertical-align: top;
   }
-  
-  /* Inline validation with the :focus pseudo-class.
-     While a field has focus it turns red if its value is invalid and green if valid. */
-  .form-group input:focus,
-  .form-group select:focus,
-  .form-group textarea:focus {
-    outline: none;
-    border-color: var(--navy);
-    box-shadow: 0 0 0 3px rgba(11, 36, 68, 0.22);
-  }
-  
-  .form-group input:required:invalid:focus,
-  .form-group select:required:invalid:focus,
-  .form-group textarea:required:invalid:focus {
-    border-color: var(--crimson);
-    box-shadow: 0 0 0 3px rgba(122, 16, 38, 0.2);
-  }
-  
-  .form-group input:required:valid:focus,
-  .form-group select:required:valid:focus,
-  .form-group textarea:required:valid:focus {
-    border-color: var(--valid-green);
-    box-shadow: 0 0 0 3px hsla(152, 62%, 30%, 0.2);
-  }
-  
-  /* Fields flagged by forms.js after a failed submit */
-  .form-group input[aria-invalid="true"],
-  .form-group select[aria-invalid="true"],
-  .form-group textarea[aria-invalid="true"] {
-    border-color: var(--crimson);
-  }
-  
-  /* Checkbox group (sponsor form) */
-  .checkbox-group {
-    min-width: 0;
-    padding: 10px 14px;
-    border: 1.5px solid rgba(15, 23, 42, 0.25);
-    border-radius: 6px;
-  }
-  
-  .checkbox-group legend {
-    padding: 0 6px;
-    font-weight: bold;
-  }
-  
-  .form-group.checkbox-group label {
-    display: block;
-    margin-bottom: 4px;
-    font-weight: normal;
-  }
-  
-  .form-group input[type="checkbox"] {
-    width: auto;
-    padding: 0;
-    margin-right: 8px;
-  }
-  
-  /* Range slider (sponsor form) */
+
   .form-group input[type="range"] {
-    padding: 0;
-    border: none;
-    cursor: pointer;
+    display: inline-block;
+    width: 62%;
+    vertical-align: middle;
   }
-  
-  /* Messages written by forms.js under each form */
-  .form-feedback {
-    margin-top: 10px;
-    font-weight: 600;
+
+  .checkbox-group {
+    display: inline-block;
+    width: 62%;
+    vertical-align: top;
   }
-  
-  .form-feedback.is-error {
-    color: var(--crimson);
+
+  .field-error {
+    display: inline-block;
+    width: 34%;
+    margin: 0 0 0 2%;
+    padding-top: 10px;
+    vertical-align: top;
   }
-  
-  .form-feedback.is-success {
-    color: var(--navy);
-  }
-  
-  /* ---------- 12. Respect users who prefer less motion ---------- */
-  @media (prefers-reduced-motion: reduce) {
-    * {
-      animation: none !important;
-      transition: none !important;
-    }
-  }
-  
-  /* ==========================================================================
-     13. TABLETS AND DESKTOPS (769px and wider)
-     ========================================================================== */
-  @media (min-width: 769px) {
-    /* Grid: two equal columns */
-    .split-grid-section {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  
-    /* Grid: video / text split */
-    .how-grid {
-      grid-template-columns: 1.15fr 1fr;
-    }
-  
-    /* Grid: three-image gallery */
-    .gallery-grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  
-    /* Float: left column ~58%, right column ~39% */
-    .float-col-left {
-      float: left;
-      width: 58%;
-    }
-  
-    .float-col-right {
-      float: right;
-      width: 39%;
-    }
-  
-    .countdown-display {
-      font-size: 1.35rem;
-      padding: 10px 18px;
-    }
-  }
-  
+}

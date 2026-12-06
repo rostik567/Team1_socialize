@@ -1,133 +1,192 @@
 /* ==========================================================================
-   Socialize - Client-Side Form Validation & Interactive Controls (js/forms.js)
-   Handles range slider output updates, past-date checks, checkbox groups,
-   required/email/number validation, inline live feedback, and alerts.
+   Socialize - Form Validation (js/forms.js)
+   Used on organizers.html, sponsors.html and contact.html.
+
+   How it works:
+     - Each <form class="styled-form"> has the "novalidate" attribute, so the
+       browser's own pop-ups are switched off and THIS script decides.
+     - It reads the HTML5 rules written on the fields (required, type,
+       pattern, min, max) through field.validity.
+     - On submit, if something is wrong:
+         1. a pop-up alert() lists the problems, and
+         2. an error message appears right beside the exact field with the problem.
+     - If everything is fine, a pop-up alert() confirms and the form resets.
    ========================================================================== */
 
-document.addEventListener("DOMContentLoaded", () => {
-  /* Live output update for range sliders with data-output */
-  const sliders = document.querySelectorAll('input[type="range"][data-output]');
-  sliders.forEach((slider) => {
-    const outputEl = document.getElementById(slider.dataset.output);
-    if (outputEl) {
-      const formatCurrency = (val) => `$${Number(val).toLocaleString("en-CA")}`;
-      outputEl.textContent = formatCurrency(slider.value);
-      slider.addEventListener("input", () => {
-        outputEl.textContent = formatCurrency(slider.value);
-      });
+document.addEventListener("DOMContentLoaded", function () {
+
+  /* ---------- Helper: today's date as "YYYY-MM-DD" (local time) ---------- */
+  function todayString() {
+    const now = new Date();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+    return now.getFullYear() + "-" + month + "-" + day;
+  }
+
+  /* ---------- Helper: the readable name of a field (from its label) ---------- */
+  function fieldLabel(form, field) {
+    // A field can supply a shorter name for its messages with data-name="..."
+    if (field.dataset.name) {
+      return field.dataset.name;
     }
+    const label = form.querySelector('label[for="' + field.id + '"]');
+    if (!label) {
+      return field.name || "This field";
+    }
+    // Take only the label's own text (not a live <output> such as "$500")
+    return label.childNodes[0].textContent.replace("*", "").replace(":", "").trim();
+  }
+
+  /* ---------- Helper: turn a field's validity into a plain message ---------- */
+  function errorFor(form, field) {
+    const name = fieldLabel(form, field);
+    const state = field.validity;
+
+    // Spaces only counts as empty
+    if (field.required && field.value.trim() === "") {
+      return name + " is required.";
+    }
+    if (state.typeMismatch) {
+      return "Enter a valid " + field.type + " for " + name + ".";
+    }
+    if (state.patternMismatch) {
+      return field.title || name + " is not in the expected format.";
+    }
+    if (state.rangeUnderflow && field.type === "date") {
+      return name + " cannot be in the past.";
+    }
+    if (state.rangeUnderflow || state.rangeOverflow) {
+      return name + " must be between " + field.min + " and " + field.max + ".";
+    }
+    return "";   // no problem
+  }
+
+  /* ---------- Error messages beside the fields ---------- */
+  // Finds (or creates) the small message box that sits right after a field.
+  // "anchor" is the element the box goes after; "key" makes its id unique.
+  function getErrorBox(anchor, key) {
+    let box = document.getElementById(key + "-error");
+    if (!box) {
+      box = document.createElement("span");
+      box.id = key + "-error";
+      box.className = "field-error";
+      box.setAttribute("aria-live", "polite");
+      anchor.insertAdjacentElement("afterend", box);
+    }
+    return box;
+  }
+
+  function showError(anchor, key, message) {
+    getErrorBox(anchor, key).textContent = message;
+    if (anchor.matches("input, select, textarea")) {
+      anchor.setAttribute("aria-invalid", "true");
+      anchor.setAttribute("aria-describedby", key + "-error");
+    }
+  }
+
+  function clearError(anchor, key) {
+    const box = document.getElementById(key + "-error");
+    if (box) {
+      box.textContent = "";
+    }
+    if (anchor.matches("input, select, textarea")) {
+      anchor.removeAttribute("aria-invalid");
+      anchor.removeAttribute("aria-describedby");
+    }
+  }
+
+  /* ---------- Date inputs marked data-no-past cannot pick an earlier date ---------- */
+  document.querySelectorAll('input[type="date"][data-no-past]').forEach(function (dateField) {
+    dateField.min = todayString();
   });
 
-  const forms = document.querySelectorAll("form.styled-form");
+  /* ---------- Range sliders show their value live in an <output> ---------- */
+  document.querySelectorAll('input[type="range"][data-output]').forEach(function (slider) {
+    const output = document.getElementById(slider.dataset.output);
 
-  forms.forEach((form) => {
-    const feedbackEl = document.createElement("p");
-    feedbackEl.className = "form-feedback";
-    feedbackEl.setAttribute("aria-live", "polite");
-    form.appendChild(feedbackEl);
+    function showValue() {
+      output.textContent = "$" + Number(slider.value).toLocaleString("en-CA");
+    }
 
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
+    slider.addEventListener("input", showValue);
+    slider.form.addEventListener("reset", function () {
+      setTimeout(showValue, 0);          // wait until the form has reset
+    });
+    showValue();
+  });
 
-      const fields = form.querySelectorAll("input, select, textarea");
-      const errors = [];
-      let firstInvalidField = null;
-      const checkedGroups = new Set();
+  /* ---------- Attach validation to every form ---------- */
+  document.querySelectorAll("form.styled-form").forEach(function (form) {
 
-      fields.forEach((field) => {
-        if (field.type === "range") return;
+    // Remove a field's error message as soon as the person edits that field
+    form.addEventListener("input", function (event) {
+      const field = event.target;
+      if (field.name === "audience") {
+        const group = field.closest("fieldset");
+        clearError(group, "audience");
+      } else if (field.id) {
+        clearError(field, field.id);
+      }
+    });
 
-        const label = form.querySelector(`label[for="${field.id}"]`);
-        const fieldName = label
-          ? label.textContent.replace("*", "").trim()
-          : field.name || "Field";
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();                       // stop the page reloading
 
-        field.removeAttribute("aria-invalid");
+      const errors = [];                            // messages for the pop-up
+      let firstBadField = null;
 
-        if (field.type === "checkbox") {
-          const groupKey = field.name || field.id;
-          if (checkedGroups.has(groupKey)) return;
-          checkedGroups.add(groupKey);
-
-          const groupBoxes = form.querySelectorAll(`input[type="checkbox"][name="${field.name}"]`);
-          const anyChecked = Array.from(groupBoxes).some((box) => box.checked);
-          if (!anyChecked) {
-            errors.push("Please select at least one audience option.");
-            if (!firstInvalidField && groupBoxes[0]) {
-              groupBoxes[0].setAttribute("aria-invalid", "true");
-              firstInvalidField = groupBoxes[0];
-            }
-          }
-          return;
+      // ----- Check every normal field; show its message right beside it -----
+      form.querySelectorAll("input, select, textarea").forEach(function (field) {
+        if (field.name === "audience") {
+          return;                                   // checkboxes are checked as a group below
         }
 
-        const value = field.value.trim();
+        const message = errorFor(form, field);
 
-        if (field.hasAttribute("required") && !value) {
-          errors.push(`${fieldName} is required.`);
-          field.setAttribute("aria-invalid", "true");
-          if (!firstInvalidField) firstInvalidField = field;
-          return;
-        }
-
-        if (field.type === "date" && field.hasAttribute("data-no-past") && value) {
-          const selectedDate = new Date(`${value}T00:00:00`);
-          const today = new Date();
-          today.setHours(0, 0, 0, 0);
-          if (selectedDate < today) {
-            errors.push(`${fieldName} cannot be in the past.`);
-            field.setAttribute("aria-invalid", "true");
-            if (!firstInvalidField) firstInvalidField = field;
-            return;
+        if (message) {
+          errors.push(message);
+          showError(field, field.id, message);
+          if (!firstBadField) {
+            firstBadField = field;
           }
-        }
-
-        if (field.type === "email" && value) {
-          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-          if (!emailPattern.test(value) || field.validity.patternMismatch) {
-            errors.push(`Please enter a valid email address for ${fieldName}.`);
-            field.setAttribute("aria-invalid", "true");
-            if (!firstInvalidField) firstInvalidField = field;
-            return;
-          }
-        }
-
-        if (field.type === "number" && value) {
-          const num = Number(value);
-          const min = field.min ? Number(field.min) : -Infinity;
-          const max = field.max ? Number(field.max) : Infinity;
-          if (Number.isNaN(num) || num < min || num > max) {
-            errors.push(`${fieldName} must be between ${min} and ${max}.`);
-            field.setAttribute("aria-invalid", "true");
-            if (!firstInvalidField) firstInvalidField = field;
-          }
+        } else {
+          clearError(field, field.id);
         }
       });
 
+      // ----- Checkbox group: at least one box must be ticked -----
+      const audienceBoxes = form.querySelectorAll('input[name="audience"]');
+      if (audienceBoxes.length > 0) {
+        const group = audienceBoxes[0].closest("fieldset");
+
+        if (!form.querySelector('input[name="audience"]:checked')) {
+          const message = "Choose at least one audience you want to reach.";
+          errors.push(message);
+          showError(group, "audience", message);
+          if (!firstBadField) {
+            firstBadField = audienceBoxes[0];
+          }
+        } else {
+          clearError(group, "audience");
+        }
+      }
+
+      // ----- Something is wrong: pop-up alert, then focus the first bad field -----
       if (errors.length > 0) {
-        const message = errors.join("\n");
-        feedbackEl.textContent = errors.join(" ");
-        feedbackEl.className = "form-feedback is-error";
-        alert(`Please fix the following before submitting:\n\n${message}`);
-        if (firstInvalidField) {
-          firstInvalidField.focus();
+        alert("Please fix the following before submitting:\n\n" + errors.join("\n"));
+        if (firstBadField) {
+          firstBadField.focus();
         }
         return;
       }
 
-      const successMessage =
-        "Thanks! Your details look complete. This site does not store or send form entries yet, so please also email socialize.ca@gmail.com to start the conversation.";
-      feedbackEl.textContent = successMessage;
-      feedbackEl.className = "form-feedback is-success";
-      alert(successMessage);
+      // ----- Everything is valid -----
+      // This site has no back end, so nothing is stored or sent (see README).
+      alert(
+        "Thanks! Your details look complete. This site does not store or send " +
+        "form entries yet, so please also email socialize.ca@gmail.com to start the conversation."
+      );
       form.reset();
-
-      sliders.forEach((slider) => {
-        const outputEl = document.getElementById(slider.dataset.output);
-        if (outputEl) {
-          outputEl.textContent = `$${Number(slider.value).toLocaleString("en-CA")}`;
-        }
-      });
     });
   });
 });
