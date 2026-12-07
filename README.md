@@ -5,7 +5,7 @@
 
 ## Project Description
 
-> **Note on content:** This is a course project. The business scenario is based on Enactus TRU sponsorship work in Kamloops, but the prices, fee terms, KamCon 2026 results, sponsor counts and the booking deadline shown on the site are **sample figures created by the student** for this assignment. They are not confirmed data from any real organization.
+> **Note on content:** This is a course project. The business scenario is based on Enactus TRU sponsorship work in Kamloops, but the prices, fee terms, KamCon 2026 results, sponsor counts and the booking deadline shown on the site are **sample figures created by the student** for this assignment. They are not confirmed data from any real organization. To keep this honest, the sample figures are labelled where they appear (the home page countdown and "no cost" line, the organizers page fee box, the sponsor price table, the FAQ fee answer and the results table), and every page has a footer line saying so. The photos and videos are from the event itself.
 
 Socialize is a sponsorship sales project run through Enactus TRU in Kamloops. It connects event organizers who need sponsors with local businesses that want to be seen by a local audience. This website gives Socialize a public front door with two paths: one for event organizers and one for sponsors.
 
@@ -43,8 +43,17 @@ Team1_Socialize/
 ├── js/
 │   ├── main.js         (footer date, countdown, equal-height boxes)
 │   └── forms.js        (form validation + alerts)
-├── images/             (socialize-logo.svg, kamcon-banner.jpg, kamcon-poster.jpg, kamcon-crowd.jpg, kamcon-venue.jpg)
-├── media/              (socialize-intro.mp4, kamcon-highlight.mp4)
+├── images/
+│   ├── socialize-logo.svg
+│   ├── hero-campus.jpg        (wide campus photo behind the home page hero)
+│   ├── intro-poster.jpg       (landscape poster taken from the intro video)
+│   ├── highlight-poster.jpg   (landscape poster made from the highlight video)
+│   ├── kamcon-banner.jpg      (KamCon Roll Initiative logo)
+│   ├── kamcon-crowd.jpg       (vendor table photo, resized to 1600 px wide)
+│   └── kamcon-venue.jpg       (KamCon 2026 first-floor map)
+├── media/
+│   ├── socialize-intro.mp4    (59.6 seconds, 1280x720)
+│   └── kamcon-highlight.mp4   (28 seconds, portrait phone video)
 └── README.md
 ```
 
@@ -65,6 +74,8 @@ Team1_Socialize/
 - **One event only.** Content is limited to the one event Socialize has delivered, KamCon 2026.
 - **Sample data.** Sponsorship price ranges (Table 1), KamCon 2026 results (Table 2), the 10% fee capped at $1,500 per event, and the "book before Christmas" deadline (December 24, 2026, 23:59) are invented for this course project and are labelled as sample figures on the pages.
 - **Countdown date is fixed.** The countdown targets a hard-coded date in `js/main.js` (`SPONSORSHIP_DEADLINE`). After that date it shows "This sponsorship window has closed" until the date is changed.
+- **Portrait highlight video.** `kamcon-highlight.mp4` was filmed on a phone in portrait (720x1280). It is shown centred in a 16:9 frame, so there are dark bars on each side.
+- **Gallery images.** The gallery has a logo, a vendor table photo and a venue map, not a photo of the crowd, because the project avoids showing individual children.
 - **Child safety.** Wide shots only, with no photographs of individual children.
 
 ## Future Enhancements
@@ -73,3 +84,4 @@ Team1_Socialize/
 - Replace the sample figures with confirmed data from Socialize and event organizers, with their written permission.
 - A directory of upcoming events once Socialize has more than one delivered event.
 - Post-event reports for sponsors.
+- A short landscape version of the KamCon highlight video.

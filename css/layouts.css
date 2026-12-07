@@ -51,6 +51,13 @@
   font-size: 0.95rem;
 }
 
+/* Small label under the countdown or fee text: marks the figure as sample data */
+.sample-note {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
 .countdown-display {
   display: inline-block;
   background-color: rgba(255, 255, 255, 0.14);
@@ -164,11 +171,15 @@
 }
 
 /* ---------- 6. Video, images and captions (all responsive) ---------- */
+/* Every video sits in a landscape 16:9 frame. The portrait highlight video is
+   centred inside it (object-fit: contain) instead of making a tall box. */
 video {
   display: block;
   width: 100%;
   max-width: 100%;
   height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
   border-radius: 6px;
   background-color: var(--navy);
 }
@@ -191,6 +202,9 @@ video {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 4 / 3;      /* same frame size for the logo, photo and map */
+  object-fit: contain;
+  background-color: #ffffff;
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
 

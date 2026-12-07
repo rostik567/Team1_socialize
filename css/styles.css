@@ -186,14 +186,15 @@ main p:last-of-type {
 
 /* ---------- 5. Hero banner (home page) ---------- */
 /* Two background layers: a semi-transparent RGBA gradient overlay on top of
-   a real photo. If the photo is missing, the navy colour still shows. */
+   a real wide photo (the TRU campus rotunda). If the photo is missing, the
+   navy colour still shows. */
 .hero-section {
   background-color: var(--navy);
   background-image:
-    linear-gradient(135deg, rgba(11, 36, 68, 0.88), rgba(122, 16, 38, 0.70)),
-    url("../images/kamcon-banner.jpg");
+    linear-gradient(135deg, rgba(11, 36, 68, 0.78), rgba(122, 16, 38, 0.58)),
+    url("../images/hero-campus.jpg");
   background-size: cover;
-  background-position: center;
+  background-position: center 18%;   /* show the tables and stairs, not a cropped torso */
   color: #ffffff;
   text-align: center;
   padding: 40px 20px;
@@ -256,6 +257,14 @@ main p:last-of-type {
 .last-updated-line,
 .copyright-line {
   margin: 6px 0;
+}
+
+/* Honest labelling: the footer line that tells visitors the figures are sample data */
+.sample-disclosure {
+  max-width: 640px;
+  margin: 10px auto;
+  font-size: 0.85rem;
+  font-style: italic;
 }
 
 /* ---------- 7. Larger screens (mobile-first: base rules above are for phones) ---------- */
