@@ -1,9 +1,11 @@
 # Socialize: Sponsorship Matchmaking for Kamloops Events
 
 **Course:** COMP 2680 Website Design and Development (Section 02)
-**Group:** Team 1: Muhammad Adeel, Roemar Bryan, Rostik Ghimire, Parteek Gill, Ryan Marindire
+**Student:** Rostik Ghimire (T00721753), completed individually (Team 1 project)
 
 ## Project Description
+
+> **Note on content:** This is a course project. The business scenario is based on Enactus TRU sponsorship work in Kamloops, but the prices, fee terms, KamCon 2026 results, sponsor counts and the booking deadline shown on the site are **sample figures created by the student** for this assignment. They are not confirmed data from any real organization.
 
 Socialize is a sponsorship sales project run through Enactus TRU in Kamloops. It connects event organizers who need sponsors with local businesses that want to be seen by a local audience. This website gives Socialize a public front door with two paths: one for event organizers and one for sponsors.
 
@@ -61,11 +63,13 @@ Team1_Socialize/
 - **No accounts, logins or sponsor dashboards.**
 - **No automated matching.** Pairing an event with a sponsor stays a human job.
 - **One event only.** Content is limited to the one event Socialize has delivered, KamCon 2026.
-- **Permissions.** Client names, quotes, figures and photographs appear only with the organizer's permission. Figures shown are the organizer's confirmed numbers, never projections.
+- **Sample data.** Sponsorship price ranges (Table 1), KamCon 2026 results (Table 2), the 10% fee capped at $1,500 per event, and the "book before Christmas" deadline (December 24, 2026, 23:59) are invented for this course project and are labelled as sample figures on the pages.
+- **Countdown date is fixed.** The countdown targets a hard-coded date in `js/main.js` (`SPONSORSHIP_DEADLINE`). After that date it shows "This sponsorship window has closed" until the date is changed.
 - **Child safety.** Wide shots only, with no photographs of individual children.
 
 ## Future Enhancements
 
 - A back end that receives organizer and sponsor forms.
+- Replace the sample figures with confirmed data from Socialize and event organizers, with their written permission.
 - A directory of upcoming events once Socialize has more than one delivered event.
 - Post-event reports for sponsors.

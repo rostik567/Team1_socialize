@@ -6,9 +6,10 @@
      3. Makes the two float boxes on the organizers page the same height
    ========================================================================== */
 
-/* TODO (team): confirm this is the real next sponsorship deadline.
+/* Sample booking deadline for this course project: sponsorships must be booked
+   before Christmas, so the window closes at the end of December 24, 2026.
    Format: "YYYY-MM-DDTHH:MM:SS" in local time. */
-const SPONSORSHIP_DEADLINE = "2026-12-15T23:59:59";
+const SPONSORSHIP_DEADLINE = "2026-12-24T23:59:59";
 
 document.addEventListener("DOMContentLoaded", function () {
 
