@@ -259,10 +259,14 @@ main p:last-of-type {
   margin: 6px 0;
 }
 
-/* Honest labelling: the footer line that tells visitors the figures are sample data */
+/* Honest labelling: the footer notice that tells visitors the figures are sample data.
+   It uses a dashed border style with rounded corners. */
 .sample-disclosure {
   max-width: 640px;
-  margin: 10px auto;
+  margin: 14px auto;
+  padding: 8px 14px;
+  border: 2px dashed var(--crimson);       /* dashed border style */
+  border-radius: 6px;
   font-size: 0.85rem;
   font-style: italic;
 }
@@ -281,4 +285,29 @@ main p:last-of-type {
   .main-nav a:visited {
     padding: 12px 18px;
   }
+}
+
+/* ---------- 8. Accessibility helpers ---------- */
+/* Smooth scrolling for in-page links such as "Go to the form" (switched off for
+   people who prefer reduced motion in layouts.css) */
+html {
+  scroll-behavior: smooth;
+}
+
+/* A clearly visible outline on every control that can receive keyboard focus */
+a:focus,
+button:focus,
+video:focus {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+}
+
+/* Headings that receive focus after a "Go to form" jump do not need a ring,
+   and they stop below the top edge of the screen */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+h2[id] {
+  scroll-margin-top: 16px;
 }

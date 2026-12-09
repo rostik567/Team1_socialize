@@ -58,6 +58,13 @@
   font-style: italic;
 }
 
+/* Live system date and time shown under the countdown (keeps working after the deadline) */
+.live-clock {
+  margin: 10px 0 0;
+  font-size: 0.9rem;
+  color: hsla(0, 0%, 100%, 0.92);
+}
+
 .countdown-display {
   display: inline-block;
   background-color: rgba(255, 255, 255, 0.14);
@@ -295,24 +302,7 @@ video {
   margin: 4px 0 0;
 }
 
-/* ---------- 8. Quote and child-safety note (work page) ---------- */
-.case-quote {
-  margin: 18px 0;
-  padding: 14px 18px;
-  background-color: var(--panel);
-  border-left: 4px solid var(--crimson);
-  border-radius: 6px;
-}
-
-.safety-note {
-  margin: 16px 0 0;
-  padding: 12px 16px;
-  border: 2px dashed var(--crimson);       /* dashed border style */
-  border-radius: 6px;
-  font-weight: 600;
-}
-
-/* ---------- 9. CSS FLOAT layout (organizers.html only) ---------- */
+/* ---------- 8. CSS FLOAT layout (organizers.html only) ---------- */
 /* On phones the two columns simply stack. Floats start at 769px (bottom of file). */
 .float-container {
   margin: 24px 0;
@@ -354,7 +344,7 @@ video {
   clear: both;
 }
 
-/* ---------- 10. Tables ---------- */
+/* ---------- 9. Tables ---------- */
 .table-scroll {
   overflow-x: auto;                 /* wide tables scroll sideways on phones */
 }
@@ -394,7 +384,7 @@ video {
   margin-top: 10px;
 }
 
-/* ---------- 11. Forms ---------- */
+/* ---------- 10. Forms ---------- */
 .styled-form {
   max-width: 680px;
 }
@@ -414,7 +404,7 @@ video {
 .form-group textarea {
   width: 100%;                      /* responsive: fills its container */
   padding: 10px 12px;
-  border: 1.5px solid rgba(15, 23, 42, 0.25);
+  border: 1.5px solid #6B7280;        /* 4.8:1 contrast on white */
   border-radius: 6px;
   background-color: #ffffff;
   font-family: inherit;
@@ -427,7 +417,8 @@ video {
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-  outline: none;
+  outline: 3px solid var(--navy);   /* clearly visible keyboard focus */
+  outline-offset: 2px;
   border-color: var(--navy);
   box-shadow: 0 0 0 3px rgba(11, 36, 68, 0.22);
 }
@@ -457,7 +448,7 @@ video {
 .checkbox-group {
   min-width: 0;
   padding: 10px 14px;
-  border: 1.5px solid rgba(15, 23, 42, 0.25);
+  border: 1.5px solid #6B7280;        /* 4.8:1 contrast on white */
   border-radius: 6px;
 }
 
@@ -497,6 +488,11 @@ video {
 
 .field-error:empty {
   display: none;
+}
+
+/* The word "Error:" means the message is not shown by colour alone */
+.field-error::before {
+  content: "Error: ";
 }
 
 /* ---------- 11b. Waterfall flow chart (organizers page) ---------- */
@@ -551,6 +547,7 @@ video {
 /* Down arrow in the gap under each step (not after the last one) */
 .waterfall-step::after {
   content: "\2193";
+  content: "\2193" / "";              /* empty text alternative for screen readers */
   position: absolute;
   left: 22px;
   bottom: -29px;
@@ -570,8 +567,22 @@ video {
   text-align: right;
 }
 
-/* ---------- 12. Respect users who prefer less motion ---------- */
+/* ---------- 11d. "Go to form" button and required-fields note ---------- */
+.jump-link {
+  margin-top: 16px;
+}
+
+.form-note {
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+}
+
+/* ---------- 11. Respect users who prefer less motion ---------- */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   * {
     animation: none !important;
     transition: none !important;

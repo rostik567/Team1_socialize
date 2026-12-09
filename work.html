@@ -17,8 +17,8 @@
   <header class="site-header">
     <div class="brand-banner">
       <!-- Logo + name. Clicking it also takes you back to the home page -->
-      <a href="index.html" class="brand-link">
-        <img class="brand-logo" src="images/socialize-logo.svg" alt="Socialize logo" width="56" height="56">
+      <a href="index.html" class="brand-link" aria-label="Socialize powered by Enactus TRU, home page">
+        <img class="brand-logo" src="images/socialize-logo.svg" alt="" width="56" height="56">
         <span class="brand-text">
           <span class="brand-name">Socialize</span>
           <span class="brand-tagline">powered by Enactus TRU</span>
@@ -49,7 +49,7 @@
       <div class="how-grid">
         <div class="video-panel">
           <!-- Portrait phone video shown inside a 16:9 frame; landscape poster made from one of its frames -->
-          <video controls preload="metadata" poster="images/highlight-poster.jpg">
+          <video controls preload="metadata" poster="images/highlight-poster.jpg" aria-label="KamCon 2026 highlight video">
             <source src="media/kamcon-highlight.mp4" type="video/mp4">
             Your browser does not support HTML5 video.
           </video>
@@ -67,13 +67,6 @@
           </ul>
         </div>
       </div>
-    </section>
-
-    <!-- ===== Child safety: stated before anyone asks. The footer link jumps here (#child-safety) ===== -->
-    <section id="child-safety" class="page-intro" aria-labelledby="safety-heading">
-      <h2 id="safety-heading">Child safety</h2>
-      <p class="safety-note">Wide shots only. No photographs of individual children.</p>
-      <p>Photographs and videos on this page show the venue, vendor tables and adults only. No individual children are shown.</p>
     </section>
 
     <!-- ===== Image gallery (CSS GRID) ===== -->
@@ -158,18 +151,17 @@
 
     <!-- Back to Home link, bottom right -->
     <div class="back-home">
-      <a href="index.html" class="btn">&larr; Back to Home</a>
+      <a href="index.html" class="btn"><span aria-hidden="true">&larr;</span> Back to Home</a>
     </div>
   </main>
 
   <!-- ===== Footer ===== -->
   <footer class="site-footer">
-    <div class="footer-links">
+    <nav class="footer-links" aria-label="Footer navigation">
       <a href="contact.html#about-enactus">About Enactus TRU</a>
-      <a href="work.html#child-safety">Child safety policy</a>
       <a href="contact.html#privacy">Privacy</a>
       <a href="contact.html#faq">FAQ</a>
-    </div>
+    </nav>
     <p class="contact-line">
       socialize.ca@gmail.com &middot; (250) 682-1259 &middot; 805 TRU Way, Kamloops BC
     </p>

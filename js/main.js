@@ -1,9 +1,10 @@
 /* ==========================================================================
    Socialize - Shared Scripts (js/main.js)
-   Loaded on every page. Does three jobs:
+   Loaded on every page. Does four jobs:
      1. Writes the "Last updated" date into the footer (JavaScript DOM)
      2. Runs the sponsorship-deadline countdown on the home page
-     3. Makes the two float boxes on the organizers page the same height
+     3. Shows a live system date and time on the home page
+     4. Makes the two float boxes on the organizers page the same height
    ========================================================================== */
 
 /* Sample booking deadline for this course project: sponsorships must be booked
@@ -67,7 +68,30 @@ document.addEventListener("DOMContentLoaded", function () {
     timerId = setInterval(updateCountdown, 1000);       // then refresh every second
   }
 
-  /* ---------- 3. Organizers page: equal-height boxes ---------- */
+  /* ---------- 3. Home page: live system date and time ---------- */
+  // Reads the visitor's computer clock, so it keeps working after the countdown ends.
+  const clockEl = document.getElementById("live-clock");
+
+  if (clockEl) {
+    function updateClock() {
+      const now = new Date();
+      const datePart = now.toLocaleDateString("en-CA", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+      const timePart = now.toLocaleTimeString("en-CA");
+
+      clockEl.textContent = datePart + ", " + timePart;
+      clockEl.setAttribute("datetime", now.toISOString());
+    }
+
+    updateClock();                          // show the time immediately
+    setInterval(updateClock, 1000);         // then refresh every second
+  }
+
+  /* ---------- 4. Organizers page: equal-height boxes ---------- */
   // Float columns cannot match each other's height with CSS alone, so we
   // measure both boxes and give them the height of the taller one.
   // Only the organizers page has these two boxes, so other pages skip this part.

@@ -19,8 +19,8 @@
   <header class="site-header">
     <div class="brand-banner">
       <!-- Logo + name. Clicking it also takes you back to the home page -->
-      <a href="index.html" class="brand-link">
-        <img class="brand-logo" src="images/socialize-logo.svg" alt="Socialize logo" width="56" height="56">
+      <a href="index.html" class="brand-link" aria-label="Socialize powered by Enactus TRU, home page">
+        <img class="brand-logo" src="images/socialize-logo.svg" alt="" width="56" height="56">
         <span class="brand-text">
           <span class="brand-name">Socialize</span>
           <span class="brand-tagline">powered by Enactus TRU</span>
@@ -50,6 +50,8 @@
         <!-- main.js writes the live countdown into this box -->
         <div id="countdown-box" class="countdown-display" role="timer">Calculating deadline...</div>
         <p class="sample-note">Sample deadline created for this course project.</p>
+        <!-- main.js writes the current system date and time here, updated every second -->
+        <p class="live-clock">Today is <time id="live-clock"></time></p>
       </div>
     </section>
 
@@ -82,7 +84,7 @@
       <div class="how-grid">
         <div class="video-panel">
           <!-- Landscape poster taken from a frame of the video itself -->
-          <video controls preload="metadata" poster="images/intro-poster.jpg">
+          <video controls preload="metadata" poster="images/intro-poster.jpg" aria-label="Short overview video of what Socialize does">
             <source src="media/socialize-intro.mp4" type="video/mp4">
             Your browser does not support HTML5 video. Socialize builds sponsorship packages, contacts local businesses and connects sponsors with Kamloops events.
           </video>
@@ -113,7 +115,7 @@
         <img src="images/kamcon-banner.jpg" alt="KamCon Roll Initiative logo, the tabletop gaming convention held at the TRU Campus Activity Centre">
         <div class="case-banner-caption">
           <strong>KamCon 2026 &middot; TRU Campus Activity Centre &middot; September 25&ndash;27</strong>
-          <span>Read the KamCon 2026 case study &rarr;</span>
+          <span>Read the KamCon 2026 case study <span aria-hidden="true">&rarr;</span></span>
         </div>
       </a>
     </section>
@@ -121,12 +123,11 @@
 
   <!-- ===== Footer: extra links + last-updated date written by main.js ===== -->
   <footer class="site-footer">
-    <div class="footer-links">
+    <nav class="footer-links" aria-label="Footer navigation">
       <a href="contact.html#about-enactus">About Enactus TRU</a>
-      <a href="work.html#child-safety">Child safety policy</a>
       <a href="contact.html#privacy">Privacy</a>
       <a href="contact.html#faq">FAQ</a>
-    </div>
+    </nav>
     <p class="contact-line">
       socialize.ca@gmail.com &middot; (250) 682-1259 &middot; 805 TRU Way, Kamloops BC
     </p>

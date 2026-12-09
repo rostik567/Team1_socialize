@@ -1,7 +1,7 @@
 # Socialize: Sponsorship Matchmaking for Kamloops Events
 
 **Course:** COMP 2680 Website Design and Development (Section 02)
-**Student:** Rostik Ghimire (T00721753), completed individually (Team 1 project)
+**Student:** Rostik Ghimire - T00721753, Muhammad Adeel — T00753316, Roemar Bryan — T00753074, Parteek Gill — T00737400, Ryan Marindire - T00768094
 
 ## Project Description
 
@@ -25,8 +25,18 @@ Each page uses only one layout technique. Flexbox is not used.
 
 - HTML5 (semantic tags, forms, table, video)
 - CSS3 (Grid, Float, RGBA/HSLA colours, transitions, animation, media queries; mobile-first)
-- Vanilla JavaScript (countdown, last-updated footer date, form validation with pop-up alerts and error messages beside each field)
+- Vanilla JavaScript (countdown, live date and time, last-updated footer date, form validation with pop-up alerts and error messages beside each field)
 - No third-party frameworks or libraries
+
+## Accessibility
+
+- Semantic HTML5 landmarks (`header`, `nav`, `main`, `section`, `article`, `aside`, `footer`) and a logical heading order on every page.
+- Every form control has a connected `<label>`. Required fields are marked and explained. Each error message is linked to its field with `aria-describedby` and starts with the word "Error:", so it is not shown by colour alone.
+- Real `<a>` links and `<button>` elements are used, so everything works with the Tab key. Keyboard focus is shown with a clear outline.
+- Meaningful `alt` text on images (including text inside images), empty `alt` on decorative images, and `aria-label` on the logo link and videos.
+- Decorative arrows are hidden from screen readers with `aria-hidden`; the current page is marked with `aria-current`.
+- Text and form-border colours were chosen for strong contrast, and animations are switched off for people who prefer reduced motion.
+- A "Go to the form" button at the top of the organizers, sponsors and contact pages jumps straight to the form.
 
 ## Project Structure
 
@@ -41,7 +51,7 @@ Team1_Socialize/
 │   ├── styles.css      (shared look: palette, header, nav, hero, footer)
 │   └── layouts.css     (Grid, Float, components, forms, tables, animations)
 ├── js/
-│   ├── main.js         (footer date, countdown, equal-height boxes)
+│   ├── main.js         (footer date, countdown, live clock, equal-height boxes)
 │   └── forms.js        (form validation + alerts)
 ├── images/
 │   ├── socialize-logo.svg
@@ -73,10 +83,9 @@ Team1_Socialize/
 - **No automated matching.** Pairing an event with a sponsor stays a human job.
 - **One event only.** Content is limited to the one event Socialize has delivered, KamCon 2026.
 - **Sample data.** Sponsorship price ranges (Table 1), KamCon 2026 results (Table 2), the 10% fee capped at $1,500 per event, and the "book before Christmas" deadline (December 24, 2026, 23:59) are invented for this course project and are labelled as sample figures on the pages.
-- **Countdown date is fixed.** The countdown targets a hard-coded date in `js/main.js` (`SPONSORSHIP_DEADLINE`). After that date it shows "This sponsorship window has closed" until the date is changed.
+- **Countdown date is fixed.** The countdown targets a hard-coded date in `js/main.js` (`SPONSORSHIP_DEADLINE`). After that date it shows "This sponsorship window has closed" until the date is changed. The live date and time line on the home page keeps working either way.
 - **Portrait highlight video.** `kamcon-highlight.mp4` was filmed on a phone in portrait (720x1280). It is shown centred in a 16:9 frame, so there are dark bars on each side.
-- **Gallery images.** The gallery has a logo, a vendor table photo and a venue map, not a photo of the crowd, because the project avoids showing individual children.
-- **Child safety.** Wide shots only, with no photographs of individual children.
+- **Gallery images.** The gallery has a logo, a vendor table photo and a venue map. More photos of the event itself would strengthen it.
 
 ## Future Enhancements
 
